@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import EstadoVacio from "../components/EstadoVacio.jsx";
+import Icono from "../components/Icono.jsx";
 import MensajeError from "../components/MensajeError.jsx";
 import Mesada from "../components/mesada/Mesada.jsx";
 import FilaReceta from "../components/recetas/FilaReceta.jsx";
@@ -68,7 +69,7 @@ export default function Inicio() {
             <p className="mt-4"><Link to="/recetas" className="enlace inline-flex min-h-[2.75rem] items-center">Ver todas las recetas</Link></p>
             {claves.length > 0 && <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-foto bg-azulejo px-5 py-4">
               <p className="flex-1 basis-56">¿Nada te cierra? La IA puede inventar una receta con lo que pusiste en la mesada.</p>
-              <Link to="/ia" state={{ ingredientes: claves.map((clave) => nombreDeClave(clave).toLowerCase()).join(", ") }} className="enlace inline-flex min-h-[2.75rem] items-center">Pedir una idea</Link>
+              <Link to="/ia" state={{ ingredientes: claves.map((clave) => nombreDeClave(clave).toLowerCase()).join(", ") }} className="enlace inline-flex min-h-[2.75rem] items-center gap-2"><Icono nombre="idea" />Pedir una idea</Link>
             </div>}
           </>
         )}

@@ -29,7 +29,7 @@ export default function ListaPasos({ control, register, errores }) {
         })}
       </ol>
       {general && <p role="alert" className="mt-2 text-nota font-semibold text-rojo">{general}</p>}
-      <Boton type="button" variante="outline" className="mt-4" onClick={() => append({ valor: "" })}>Agregar paso</Boton>
+      <Boton type="button" icono="mas" variante="outline" className="mt-4" onClick={() => append({ valor: "" })}>Agregar paso</Boton>
     </fieldset>
   );
 }

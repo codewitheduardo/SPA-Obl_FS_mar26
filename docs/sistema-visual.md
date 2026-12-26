@@ -33,6 +33,9 @@ Ningún estado depende solo del color: "Falta" y "Lo tenés" siempre están escr
 | `MensajeError` | Dice qué pasó y deja reintentar | |
 | `EstadoVacio` | Qué falta y cómo seguir. `principal` si es toda la pantalla | |
 | `Dibujo` | Ingrediente del archivo `public/ingredientes.svg` | el frasco cubre a los que no tienen dibujo |
+| `Logo` | Un libro abierto que también es un huevo frito. El mismo dibujo está en `public/favicon.svg` | |
+| `Icono` | Trazo de `src/utils/iconos.js`. Va siempre con su texto; `Boton` lo recibe en `icono` | `relleno` |
+| `AvatarUsuario` | Foto de la persona, en la barra, el menú, el perfil y los comentarios | la inicial si no hay foto o no abre |
 | `FotoReceta` | Foto, o los ingredientes si no hay foto o no abre | |
 | `FilaReceta`, `PiezaReceta` | Receta en la portada y en el listado | |
 | `Pagina` | Título, texto y acción de las pantallas con cuenta | |
@@ -46,6 +49,7 @@ Ningún estado depende solo del color: "Falta" y "Lo tenés" siempre están escr
 - **Movimiento:** solo muestra adónde fue un ingrediente. Con "reducir movimiento" no hay animación.
 - **Teclado:** al cambiar de pantalla, el foco va al título. Al mover un ingrediente, el foco lo sigue. Al cerrar una ventana, vuelve adonde estaba.
 - **Textos:** de vos, sin signos de exclamación ni detalles técnicos. El botón dice lo que hace y el aviso repite el mismo verbo.
+- **Íconos:** ayudan a encontrar una acción o un dato, nunca reemplazan al texto. Van en acciones, menú y datos de la receta; no en títulos ni párrafos.
 - **Ingredientes:** sal, aceite, agua y condimentos se dan por contados. Lo que no se reconoce cuenta como faltante, para que "Tenés todo" siempre sea verdad.
 
 ## Sumar un ingrediente con dibujo

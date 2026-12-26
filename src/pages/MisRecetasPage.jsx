@@ -37,12 +37,12 @@ function Lista() {
   };
 
   return (
-    <Pagina titulo="Mis recetas" accion={listo && !lleno && recetas.length > 0 && <Boton to="/mis-recetas/nueva">Escribir una receta</Boton>}>
+    <Pagina titulo="Mis recetas" accion={listo && !lleno && recetas.length > 0 && <Boton icono="lapiz" to="/mis-recetas/nueva">Escribir una receta</Boton>}>
       {cargando && <p role="status" className="mt-8 text-guia text-gris">Buscando tus recetas...</p>}
       {error && <div className="mt-8"><MensajeError mensaje={error} alReintentar={recargar} /></div>}
       {listo && recetas.length === 0 && (
         <EstadoVacio titulo="Todavía no escribiste ninguna" texto="Empezá por esa que hacés de memoria. Podés guardarla como borrador y terminarla después.">
-          <Boton to="/mis-recetas/nueva">Escribir una receta</Boton>
+          <Boton icono="lapiz" to="/mis-recetas/nueva">Escribir una receta</Boton>
         </EstadoVacio>
       )}
       {lleno && (

@@ -72,7 +72,7 @@ export default function IA() {
             </Selector>
           </div>
           <CampoTexto label="Algo a tener en cuenta (opcional)" placeholder="Sin gluten, sin horno" error={errors.preferencias?.message} {...register("preferencias")} />
-          <Boton type="submit" cargando={cargando} className="w-full sm:w-auto">{cargando ? "Pensando la receta..." : receta ? "Pedir otra" : "Pedir la receta"}</Boton>
+          <Boton type="submit" icono="idea" cargando={cargando} className="w-full sm:w-auto">{cargando ? "Pensando la receta..." : receta ? "Pedir otra" : "Pedir la receta"}</Boton>
         </form>
 
         <div ref={salida} className="scroll-mt-4">

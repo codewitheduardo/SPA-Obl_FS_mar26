@@ -3,6 +3,7 @@ import { alternarIngrediente } from "../../features/mesadaSlice.js";
 import { comparar, enPalabras, leerIngredientes } from "../../utils/despensa.js";
 import { copiar } from "../../utils/compartir.js";
 import Dibujo from "../Dibujo.jsx";
+import Icono from "../Icono.jsx";
 
 const resumen = ({ principales, faltan, usa }) => {
   if (faltan.length === 0) return "Tenés todo. Solo queda cocinar.";
@@ -47,7 +48,7 @@ export default function MesadaReceta({ receta }) {
       </ul>
       {basicos.length > 0 && <p className="mt-6 max-w-prose"><strong className="font-semibold">Además:</strong> {enPalabras(basicos.map(({ texto }) => texto.charAt(0).toLowerCase() + texto.slice(1)))}.</p>}
       {comparada.faltan.length > 0 && (
-        <button type="button" className="mt-6 min-h-[3rem] rounded-control bg-noche px-5 font-bold hover:bg-[#091a59]" onClick={() => copiar(comparada.faltan.map(({ texto }) => texto).join("\n"), "Lista copiada")}>Copiar lo que falta</button>
+        <button type="button" className="mt-6 inline-flex min-h-[3rem] items-center gap-2 rounded-control bg-noche px-5 font-bold hover:bg-[#091a59]" onClick={() => copiar(comparada.faltan.map(({ texto }) => texto).join("\n"), "Lista copiada")}><Icono nombre="copiar" />Copiar lo que falta</button>
       )}
     </section>
   );

@@ -11,6 +11,7 @@ import CampoTexto from "../components/CampoTexto.jsx";
 import Confirmar from "../components/Confirmar.jsx";
 import Dialogo from "../components/Dialogo.jsx";
 import EstadoVacio from "../components/EstadoVacio.jsx";
+import Icono from "../components/Icono.jsx";
 import MensajeError from "../components/MensajeError.jsx";
 import Pagina from "../components/Pagina.jsx";
 import { guardarCategoria, quitarCategoria } from "../features/categoriasSlice.js";
@@ -72,7 +73,7 @@ export default function Categorias() {
   };
 
   return (
-    <Pagina titulo="Categorías" texto={esChef ? "Las usan todas las recetas. Si cambiás una, cambia para todos." : "Elegí una para ver sus recetas."} accion={esChef && listo && <Boton type="button" onClick={() => setAbierto({ accion: "editar" })}>Crear una categoría</Boton>}>
+    <Pagina titulo="Categorías" texto={esChef ? "Las usan todas las recetas. Si cambiás una, cambia para todos." : "Elegí una para ver sus recetas."} accion={esChef && listo && <Boton type="button" icono="mas" onClick={() => setAbierto({ accion: "editar" })}>Crear una categoría</Boton>}>
       {cargando && <p role="status" className="mt-8 text-guia text-gris">Buscando las categorías...</p>}
       {error && <div className="mt-8"><MensajeError mensaje={error} alReintentar={recargar} /></div>}
       {listo && items.length === 0 && <EstadoVacio titulo="Todavía no hay categorías" texto={esChef ? "Creá la primera: cada receta necesita una." : "Cuando se cree la primera, va a aparecer acá."} />}
@@ -85,8 +86,8 @@ export default function Categorias() {
             </div>
             {esChef && (
               <div className="flex gap-5">
-                <button type="button" onClick={() => setAbierto({ accion: "editar", categoria })} className="enlace min-h-[2.75rem]">Editar<span className="sr-only"> {categoria.nombre}</span></button>
-                <button type="button" onClick={() => setAbierto({ accion: "borrar", categoria })} className="enlace min-h-[2.75rem]">Borrar<span className="sr-only"> {categoria.nombre}</span></button>
+                <button type="button" onClick={() => setAbierto({ accion: "editar", categoria })} className="enlace inline-flex min-h-[2.75rem] items-center gap-1.5"><Icono nombre="lapiz" className="h-4 w-4" />Editar<span className="sr-only"> {categoria.nombre}</span></button>
+                <button type="button" onClick={() => setAbierto({ accion: "borrar", categoria })} className="enlace inline-flex min-h-[2.75rem] items-center gap-1.5"><Icono nombre="basura" className="h-4 w-4" />Borrar<span className="sr-only"> {categoria.nombre}</span></button>
               </div>
             )}
           </li>

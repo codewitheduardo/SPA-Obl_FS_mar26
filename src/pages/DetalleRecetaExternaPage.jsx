@@ -21,7 +21,7 @@ function Detalle({ meal }) {
   const { guardado, cargando, alternar } = useFavorito(meal.id);
   const [cocina, setCocina] = useState("cerrada"); // cerrada | abierta | en pausa
   const origen = [meal.categoria, meal.cocina].filter(Boolean).join(", ");
-  const cocinar = <Boton type="button" onClick={() => setCocina("abierta")}>{cocina === "en pausa" ? "Seguir cocinando" : "Empezar a cocinar"}</Boton>;
+  const cocinar = <Boton type="button" icono="olla" onClick={() => setCocina("abierta")}>{cocina === "en pausa" ? "Seguir cocinando" : "Empezar a cocinar"}</Boton>;
 
   return (
     <>
@@ -34,7 +34,7 @@ function Detalle({ meal }) {
             <p className="mt-1 text-gris">Receta en inglés, de TheMealDB.</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               {meal.pasos.length > 0 && cocinar}
-              <Boton type="button" variante="outline" cargando={cargando} disabled={!listo} onClick={alternar}>{guardado ? "Quitar de favoritos" : "Guardar en favoritos"}</Boton>
+              <Boton type="button" icono="corazon" variante="outline" cargando={cargando} disabled={!listo} onClick={alternar}>{guardado ? "Quitar de favoritos" : "Guardar en favoritos"}</Boton>
             </div>
             <p className="mt-3 flex flex-wrap gap-x-6">
               {meal.video && <a href={meal.video} target="_blank" rel="noreferrer" className="enlace inline-flex min-h-[2.75rem] items-center">Ver el video en YouTube</a>}

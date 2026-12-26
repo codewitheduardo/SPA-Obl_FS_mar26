@@ -73,9 +73,9 @@ export default function RecetaIA({ receta }) {
       {receta.descripcion && <p className="mt-2 max-w-prose text-guia">{receta.descripcion}</p>}
       <p className="mt-2 font-semibold">{duracion(receta.tiempoPreparacion)}, {porciones(receta.porciones)}, {nombreDificultad(receta.dificultad)}</p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Boton type="button" onClick={() => setCocina("abierta")}>{cocina === "en pausa" ? "Seguir cocinando" : "Empezar a cocinar"}</Boton>
+        <Boton type="button" icono="olla" onClick={() => setCocina("abierta")}>{cocina === "en pausa" ? "Seguir cocinando" : "Empezar a cocinar"}</Boton>
         {esChef && <Boton type="button" variante="outline" onClick={() => setGuardando(true)}>Guardar como borrador</Boton>}
-        <Boton type="button" variante={esChef ? "fantasma" : "outline"} onClick={() => copiar(comoTexto(receta), "Receta copiada")}>Copiar la receta</Boton>
+        <Boton type="button" icono="copiar" variante={esChef ? "fantasma" : "outline"} onClick={() => copiar(comoTexto(receta), "Receta copiada")}>Copiar la receta</Boton>
       </div>
       <p className="mt-3 text-nota text-gris">La inventó una IA: revisá las cantidades y los tiempos antes de cocinar.{!esChef && " No queda guardada; copiala si te gusta."}</p>
       <h3 className="mt-7 text-seccion">Ingredientes</h3>

@@ -50,7 +50,7 @@ export default function CocinaChef() {
   if (recetas.length === 0) {
     return (
       <EstadoVacio titulo="Tu primera receta va acá" texto="Escribí esa que hacés de memoria. Después vas a ver qué opinan quienes la cocinan.">
-        <Boton to="/mis-recetas/nueva">Escribir una receta</Boton>
+        <Boton icono="lapiz" to="/mis-recetas/nueva">Escribir una receta</Boton>
       </EstadoVacio>
     );
   }

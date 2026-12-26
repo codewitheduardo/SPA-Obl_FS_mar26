@@ -11,6 +11,7 @@ import { comentarioSchema } from "../../validators/comentarios.validators.js";
 import AreaTexto from "../AreaTexto.jsx";
 import AvatarUsuario from "../AvatarUsuario.jsx";
 import Boton from "../Boton.jsx";
+import Icono from "../Icono.jsx";
 import MensajeError from "../MensajeError.jsx";
 import { ElegirEstrellas, Estrellas } from "./Estrellas.jsx";
 
@@ -71,8 +72,8 @@ function Comentario({ comentario, propio, alEditar, alBorrar }) {
             </>
           ) : (
             <>
-              <button type="button" onClick={alEditar} className="enlace min-h-[2.75rem]">Editar</button>
-              <button type="button" onClick={() => setConfirmando(true)} className="enlace min-h-[2.75rem]">Borrar</button>
+              <button type="button" onClick={alEditar} className="enlace inline-flex min-h-[2.75rem] items-center gap-1.5"><Icono nombre="lapiz" className="h-4 w-4" />Editar</button>
+              <button type="button" onClick={() => setConfirmando(true)} className="enlace inline-flex min-h-[2.75rem] items-center gap-1.5"><Icono nombre="basura" className="h-4 w-4" />Borrar</button>
             </>
           )}
         </div>
@@ -133,7 +134,7 @@ export default function ComentariosReceta({ recetaId }) {
         <>
           {comentarios.length === 0 && <p className="mt-2 text-gris">Todavía nadie la comentó. Si la cocinaste, contá cómo te salió.</p>}
           <div className="mt-5">
-            {!autenticado && <Boton to="/login" state={{ desde: { pathname: ubicacion.pathname, hash: "#comentarios" } }} variante="outline">Ingresar para comentar</Boton>}
+            {!autenticado && <Boton to="/login" state={{ desde: { pathname: ubicacion.pathname, hash: "#comentarios" } }} variante="outline" icono="comentario">Ingresar para comentar</Boton>}
             {autenticado && (!mio || editando) && (
               <Formulario
                 key={editando ? "editar" : "nuevo"}

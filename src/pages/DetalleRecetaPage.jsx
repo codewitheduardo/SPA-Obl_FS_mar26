@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import api from "../api/api.js";
 import Boton from "../components/Boton.jsx";
+import DatosReceta from "../components/recetas/DatosReceta.jsx";
 import EstadoVacio from "../components/EstadoVacio.jsx";
 import MensajeError from "../components/MensajeError.jsx";
 import FotoReceta from "../components/recetas/FotoReceta.jsx";
@@ -11,9 +12,7 @@ import Pasos from "../components/recetas/Pasos.jsx";
 import { guardarRecetaSeleccionada } from "../features/recetasSlice.js";
 import { useTitulo } from "../hooks/useTitulo.js";
 import { compartir } from "../utils/compartir.js";
-import { nombreDificultad, porciones } from "../utils/formateadores.js";
 import { esRecetaBorrador, obtenerIdReceta } from "../utils/recetas.js";
-import { duracion } from "../utils/tiempo.js";
 
 const ComentariosReceta = lazy(() => import("../components/recetas/ComentariosReceta.jsx"));
 const ModoCocina = lazy(() => import("../components/cocina/ModoCocina.jsx"));
@@ -70,7 +69,6 @@ export default function DetalleReceta() {
   const borrador = esRecetaBorrador(receta);
   const cocinar = () => setCocina("abierta");
   const textoCocinar = cocina === "en pausa" ? "Seguir cocinando" : "Empezar a cocinar";
-  const datos = [duracion(receta.tiempoPreparacion), porciones(receta.porciones), nombreDificultad(receta.dificultad)].filter(Boolean).join(", ");
 
   return (
     <>
@@ -81,15 +79,15 @@ export default function DetalleReceta() {
             {borrador && <p className="mb-3 font-semibold text-rojo">Borrador: solo la ves vos.</p>}
             <h1 tabIndex={-1} className="text-balance text-titulo [overflow-wrap:anywhere]">{receta.titulo}</h1>
             <p className="mt-4 max-w-[38ch] text-[1.25rem] leading-snug">{receta.descripcion}</p>
-            <p className="mt-4 font-semibold">{datos}</p>
-            <p className="mt-1 text-gris">
+            <DatosReceta receta={receta} />
+            <p className="mt-3 text-gris">
               {receta.usuarioId?.nombre && `Receta de ${receta.usuarioId.nombre}`}
               {receta.usuarioId?.nombre && receta.categoriaId?.nombre && ", en "}
               {receta.categoriaId?.nombre && <Link className="enlace" to={`/recetas?categoria=${encodeURIComponent(receta.categoriaId.nombre)}`}>{receta.categoriaId.nombre}</Link>}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              {pasos.length > 0 && <Boton type="button" onClick={cocinar} className="hidden min-h-[3.25rem] text-[1.125rem] lg:inline-flex">{textoCocinar}</Boton>}
-              {!borrador && <Boton type="button" variante="outline" onClick={() => compartir({ titulo: receta.titulo, url: window.location.href.split("#")[0] })}>Compartir</Boton>}
+              {pasos.length > 0 && <Boton type="button" icono="olla" onClick={cocinar} className="hidden min-h-[3.25rem] text-[1.125rem] lg:inline-flex">{textoCocinar}</Boton>}
+              {!borrador && <Boton type="button" icono="compartir" variante="outline" onClick={() => compartir({ titulo: receta.titulo, url: window.location.href.split("#")[0] })}>Compartir</Boton>}
             </div>
           </div>
         </div>
@@ -104,7 +102,7 @@ export default function DetalleReceta() {
 
         {pasos.length > 0 && (
           <div className="sticky bottom-0 z-10 border-t-2 border-azulejo bg-white px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2.5 lg:hidden">
-            <Boton type="button" onClick={cocinar} className="min-h-[3.75rem] w-full text-[1.125rem]">{textoCocinar}</Boton>
+            <Boton type="button" icono="olla" onClick={cocinar} className="min-h-[3.75rem] w-full text-[1.125rem]">{textoCocinar}</Boton>
           </div>
         )}
       </article>

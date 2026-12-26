@@ -65,8 +65,8 @@ export default function RecetasExternas() {
       <search>
         <form key={buscado} onSubmit={buscar} className="mt-6 flex flex-wrap items-end gap-3">
           <CampoTexto type="search" name="buscar" label="Buscar por ingrediente o por nombre" placeholder="Salmón, carrot cake" defaultValue={buscado} className="max-w-xl flex-[1_1_17rem]" />
-          <Boton type="submit" variante="secundario">Buscar</Boton>
-          <Boton type="button" variante="outline" cargando={eligiendo} onClick={sorprender}>Elegir una al azar</Boton>
+          <Boton type="submit" icono="lupa" variante="secundario">Buscar</Boton>
+          <Boton type="button" icono="dado" variante="outline" cargando={eligiendo} onClick={sorprender}>Elegir una al azar</Boton>
         </form>
       </search>
       <div role="group" aria-label="Buscar por ingrediente" className="deslizable mt-4 gap-2 py-1.5 sm:flex-wrap">

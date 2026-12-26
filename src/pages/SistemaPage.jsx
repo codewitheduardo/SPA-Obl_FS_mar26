@@ -4,12 +4,15 @@ import Boton from "../components/Boton.jsx";
 import CampoTexto from "../components/CampoTexto.jsx";
 import Dibujo from "../components/Dibujo.jsx";
 import EstadoVacio from "../components/EstadoVacio.jsx";
+import Icono from "../components/Icono.jsx";
+import Logo from "../components/Logo.jsx";
 import MensajeError from "../components/MensajeError.jsx";
 import Selector from "../components/Selector.jsx";
 import { ElegirEstrellas, Estrellas } from "../components/recetas/Estrellas.jsx";
 import FilaReceta from "../components/recetas/FilaReceta.jsx";
 import PiezaReceta from "../components/recetas/PiezaReceta.jsx";
 import { comparar, DESPENSA } from "../utils/despensa.js";
+import { ICONOS } from "../utils/iconos.js";
 
 const COLORES = [
   ["Azul", "bg-azul text-white", "#1d43c6", "La mesada, fondo de marca"], ["Noche", "bg-noche text-white", "#0f2473", "Controles sobre el azul"],
@@ -33,6 +36,8 @@ export default function Sistema() {
       </Bloque>
       <Bloque titulo="Letra: Gabarito">{LETRAS.map(([clase, nombre]) => <p key={clase} className={`${clase} mb-2`}>{nombre}: ñoquis con manteca</p>)}</Bloque>
       <Bloque titulo="Ingredientes"><ul className="flex flex-wrap gap-3 rounded-foto bg-azul p-5 text-white">{[...DESPENSA, { clave: "otro", nombre: "Cualquier otro" }].map(({ clave, nombre }) => <li key={clave} className="w-20 text-center text-minima font-semibold"><Dibujo clave={clave} className="mx-auto h-14 w-14" />{nombre}</li>)}</ul></Bloque>
+      <Bloque titulo="Logo"><div className="flex items-center gap-4 rounded-foto bg-azul p-5 text-destacado text-white"><Logo className="h-20 w-20" />Cook Book</div></Bloque>
+      <Bloque titulo="Íconos"><ul className="flex flex-wrap gap-4">{Object.keys(ICONOS).map((nombre) => <li key={nombre} className="w-20 text-center text-minima"><Icono nombre={nombre} className="mx-auto h-8 w-8 text-azul" />{nombre}</li>)}</ul></Bloque>
       <Bloque titulo="Botones">
         <div className="flex flex-wrap gap-3">{["primario", "secundario", "outline", "fantasma", "peligro"].map((v) => <Boton key={v} variante={v}>{v}</Boton>)}</div>
         <div className="mt-4 flex flex-wrap gap-3"><Boton cargando>Guardando</Boton><Boton disabled>Deshabilitado</Boton></div>

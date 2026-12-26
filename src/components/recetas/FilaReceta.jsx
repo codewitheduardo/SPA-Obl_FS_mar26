@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { porciones } from "../../utils/formateadores.js";
 import { obtenerIdReceta } from "../../utils/recetas.js";
 import { duracion } from "../../utils/tiempo.js";
+import Icono from "../Icono.jsx";
 import EstadoIngredientes from "./EstadoIngredientes.jsx";
 import FotoReceta from "./FotoReceta.jsx";
 
@@ -18,7 +19,7 @@ export default function FilaReceta({ comparada, principal = false }) {
       <div>
         <h3 className={`text-balance decoration-2 underline-offset-4 group-hover:underline ${principal ? "text-destacado" : "text-pieza"}`}>{receta.titulo}</h3>
         <div className="mt-1.5"><EstadoIngredientes faltan={faltan} /></div>
-        <p className="mt-0.5 text-nota text-gris">{duracion(receta.tiempoPreparacion)}, {porciones(receta.porciones)}</p>
+        <p className="mt-0.5 flex items-center gap-1.5 text-nota text-gris"><Icono nombre="reloj" className="h-4 w-4" />{duracion(receta.tiempoPreparacion)}, {porciones(receta.porciones)}</p>
       </div>
     </Link>
   );

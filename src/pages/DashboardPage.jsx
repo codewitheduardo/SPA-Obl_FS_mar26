@@ -12,8 +12,8 @@ export default function MiCocina() {
       titulo="Mi cocina"
       accion={(
         <div className="flex flex-wrap gap-3">
-          <Boton to={esChef ? "/mis-recetas" : "/"} variante="outline">{esChef ? "Ver mis recetas" : "Ver qué puedo cocinar"}</Boton>
-          {!esChef && <Boton to="/ia" variante="outline">Pedir una idea a la IA</Boton>}
+          <Boton icono={esChef ? "libro" : "olla"} to={esChef ? "/mis-recetas" : "/"} variante="outline">{esChef ? "Ver mis recetas" : "Ver qué puedo cocinar"}</Boton>
+          {!esChef && <Boton icono="idea" to="/ia" variante="outline">Pedir una idea a la IA</Boton>}
         </div>
       )}
     >
