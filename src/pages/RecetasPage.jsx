@@ -1,136 +1,100 @@
-import { BookOpen, ChefHat, Clock, Tags } from "lucide-react";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useSearchParams } from "react-router-dom";
-import api from "../api/api.js";
-import FiltrosRecetas from "../components/recetas/FiltrosRecetas.jsx";
-import TarjetaReceta from "../components/recetas/TarjetaReceta.jsx";
-import EncabezadoPagina from "../components/EncabezadoPagina.jsx";
+import { useSelector } from "react-redux";
+import { Link, useSearchParams } from "react-router-dom";
+import Boton from "../components/Boton.jsx";
+import CampoTexto from "../components/CampoTexto.jsx";
+import Dibujo from "../components/Dibujo.jsx";
 import EstadoVacio from "../components/EstadoVacio.jsx";
 import MensajeError from "../components/MensajeError.jsx";
-import { actualizarFiltrosRecetas, guardarErrorRecetas, guardarRecetas, iniciarCargaRecetas } from "../features/recetasSlice.js";
-import { completarAutorReceta, obtenerIdCategoriaReceta, obtenerIdReceta } from "../utils/recetas.js";
+import Selector from "../components/Selector.jsx";
+import PiezaReceta from "../components/recetas/PiezaReceta.jsx";
+import { useRecetas } from "../hooks/useRecetas.js";
+import { useTitulo } from "../hooks/useTitulo.js";
+import { nombreDeClave, ordenarPorMesada } from "../utils/despensa.js";
+import { filtrarRecetas, obtenerIdReceta } from "../utils/recetas.js";
 
-const textoIngredientes = (ingredientes) => (Array.isArray(ingredientes) ? ingredientes.join(" ") : String(ingredientes || ""));
-const extraerRecetas = (respuesta) => {
-  const cuerpoRespuesta = respuesta.data?.data || respuesta.data;
-  return cuerpoRespuesta?.results || cuerpoRespuesta || [];
-};
+const TIEMPOS = [["20", "Hasta 20 min"], ["45", "Hasta 45 min"], ["90", "Hasta 1 h 30"]];
+
+const Esqueleto = () => (
+  <div className="mt-10">
+    <p role="status" className="text-seccion">Buscando recetas...</p>
+    <div aria-hidden="true" className="mt-4 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-[repeat(auto-fill,minmax(14.5rem,1fr))] sm:gap-x-6">
+      {[0, 1, 2, 3].map((i) => <div key={i} className="aspect-[1.4] rounded-foto bg-azulejo" />)}
+    </div>
+  </div>
+);
 
 export default function Recetas() {
-  const dispatch = useDispatch();
-  const [searchParams] = useSearchParams();
-  const { items, misRecetas, filtros, cargando, error } = useSelector((state) => state.recetas);
-  const categorias = useSelector((state) => state.categorias.items);
-  const usuario = useSelector((state) => state.auth.usuario);
-  const busquedaGeneral = searchParams.get("buscar")?.toLowerCase() || "";
+  useTitulo("Recetas");
+  const [parametros, setParametros] = useSearchParams();
+  const claves = useSelector((state) => state.mesada.claves);
+  const { recetas, cargando, error, listo, recargar } = useRecetas();
 
-  useEffect(() => {
-    const cargarRecetas = async () => {
-      try {
-        dispatch(iniciarCargaRecetas());
-        const respuesta = await api.get("/recetas");
-        dispatch(guardarRecetas(extraerRecetas(respuesta)));
-      } catch (error) {
-        dispatch(guardarErrorRecetas(error.message));
-      }
-    };
-    cargarRecetas();
-  }, [dispatch]);
-
-  const recetasFiltradas = items.filter((receta) => {
-    const categoriaId = obtenerIdCategoriaReceta(receta);
-    const nombreCategoria = receta.categoriaId?.nombre || categorias.find((categoria) => categoria.id === categoriaId || categoria._id === categoriaId)?.nombre || "";
-
-    return (
-      (!busquedaGeneral ||
-        receta.titulo.toLowerCase().includes(busquedaGeneral) ||
-        textoIngredientes(receta.ingredientes).toLowerCase().includes(busquedaGeneral) ||
-        nombreCategoria.toLowerCase().includes(busquedaGeneral)) &&
-      receta.titulo.toLowerCase().includes(filtros.titulo.toLowerCase()) &&
-      (!filtros.categoriaId || categoriaId === filtros.categoriaId) &&
-      (!filtros.dificultad || receta.dificultad === filtros.dificultad) &&
-      (!filtros.tiempoMaximo || Number(receta.tiempoPreparacion) <= Number(filtros.tiempoMaximo)) &&
-      (!filtros.ingrediente || textoIngredientes(receta.ingredientes).toLowerCase().includes(filtros.ingrediente.toLowerCase()))
-    );
-  });
-
-  const tiempoPromedio = items.length
-    ? Math.round(items.reduce((total, receta) => total + Number(receta.tiempoPreparacion || 0), 0) / items.length)
-    : 0;
-
-  const metricas = [
-    { titulo: "Publicadas", valor: items.length, icono: BookOpen, color: "orange" },
-    { titulo: "Visibles", valor: recetasFiltradas.length, icono: ChefHat, color: "emerald" },
-    { titulo: "Categorias", valor: categorias.length, icono: Tags, color: "amber" },
-    { titulo: "Tiempo prom.", valor: tiempoPromedio ? `${tiempoPromedio} min` : "-", icono: Clock, color: "rose" },
-  ];
-
-  const colores = {
-    orange: "bg-orange-50 text-orange-500",
-    emerald: "bg-emerald-50 text-emerald-500",
-    amber: "bg-amber-50 text-amber-500",
-    rose: "bg-rose-50 text-rose-500",
+  // Los filtros viven en la dirección: se pueden compartir y el botón Atrás los respeta.
+  const filtros = { buscar: parametros.get("buscar") ?? "", tiempo: parametros.get("tiempo") ?? "", categoria: parametros.get("categoria") ?? "" };
+  const cambiar = (nombre) => (evento) => {
+    const nuevos = new URLSearchParams(parametros);
+    if (evento.target.value) nuevos.set(nombre, evento.target.value);
+    else nuevos.delete(nombre);
+    setParametros(nuevos, { replace: true, preventScrollReset: true });
   };
 
+  const categorias = [...new Set(recetas.map(({ categoriaId }) => categoriaId?.nombre).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  const visibles = ordenarPorMesada(filtrarRecetas(recetas, filtros), claves);
+  const grupos = [
+    { titulo: "Tenés todo", tamano: "grande", recetas: visibles.filter(({ faltan }) => faltan.length === 0) },
+    { titulo: "Te falta una cosa", tamano: "media", recetas: visibles.filter(({ faltan }) => faltan.length === 1) },
+    { titulo: "Hay que ir a comprar", tamano: "chica", recetas: visibles.filter(({ faltan }) => faltan.length > 1) },
+  ].filter((grupo) => grupo.recetas.length > 0);
+
   return (
-    <div>
-      <EncabezadoPagina
-        titulo="Recetas de la comunidad"
-        descripcion="Recetas internas de Cook Book con detalle, comentarios y valoraciones."
-      />
-
-      <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {metricas.map(({ titulo, valor, icono: Icono, color }) => (
-          <article key={titulo} className="rounded-2xl border border-stone-200 bg-white p-4 shadow-card">
-            <div className={`mb-3 flex h-9 w-9 items-center justify-center rounded-xl ${colores[color]}`}>
-              <Icono size={18} />
-            </div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">{titulo}</p>
-            <p className="mt-1 text-2xl font-black text-stone-900">{valor}</p>
-          </article>
-        ))}
+    <div className="px-orilla pb-16 pt-[clamp(1.5rem,4vw,3.5rem)]">
+      <h1 tabIndex={-1} className="text-titulo">Todas las recetas</h1>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-guia">
+        <p>{claves.length ? "Ordenadas según lo que tenés:" : "Contanos qué tenés y las ordenamos por lo que te falta."}</p>
+        {claves.length > 0 && (
+          <ul className="flex flex-wrap">
+            {claves.map((clave) => (
+              <li key={clave} title={nombreDeClave(clave)}><Dibujo clave={clave} className="h-9 w-9" /><span className="sr-only">{nombreDeClave(clave)}</span></li>
+            ))}
+          </ul>
+        )}
+        <Link to="/" className="enlace inline-flex min-h-[2.75rem] items-center">{claves.length ? "Cambiar ingredientes" : "Elegir ingredientes"}</Link>
       </div>
 
-      {busquedaGeneral && (
-        <p className="mb-4 rounded-xl border border-orange-100 bg-orange-50 px-4 py-3 text-sm font-medium text-orange-700">
-          Resultados para: <span className="font-bold">"{searchParams.get("buscar")}"</span>
-        </p>
+      <search className="mt-6 flex flex-wrap gap-3">
+        <CampoTexto type="search" label="Buscar" placeholder="Tortilla, garbanzos, postre" className="flex-[1_1_100%] sm:flex-[1_1_17rem]" value={filtros.buscar} onChange={cambiar("buscar")} />
+        <Selector label="Tiempo" className="flex-[1_1_8.5rem] sm:flex-[0_1_14rem]" value={filtros.tiempo} onChange={cambiar("tiempo")}>
+          <option value="">El que sea</option>
+          {TIEMPOS.map(([valor, texto]) => <option key={valor} value={valor}>{texto}</option>)}
+        </Selector>
+        <Selector label="Categoría" className="flex-[1_1_8.5rem] sm:flex-[0_1_14rem]" value={filtros.categoria} onChange={cambiar("categoria")}>
+          <option value="">Todas</option>
+          {[...new Set([...categorias, filtros.categoria].filter(Boolean))].map((nombre) => <option key={nombre}>{nombre}</option>)}
+        </Selector>
+      </search>
+
+      {cargando && <Esqueleto />}
+      {error && <div className="mt-8"><MensajeError mensaje={error} alReintentar={recargar} /></div>}
+      {listo && recetas.length === 0 && <EstadoVacio titulo="Todavía no hay recetas publicadas" texto="Cuando alguien publique la primera, va a aparecer acá." />}
+
+      {recetas.length > 0 && (
+        <>
+          <p role="status" className="sr-only">{visibles.length} {visibles.length === 1 ? "receta" : "recetas"}</p>
+          {grupos.map(({ titulo, tamano, recetas: lista }) => (
+            <section key={titulo} className="mt-9">
+              <h2 className="pb-3 text-seccion">{titulo}</h2>
+              <ul className={`grid gap-x-4 gap-y-7 sm:gap-x-6 ${tamano === "grande" ? "sm:grid-cols-[repeat(auto-fill,minmax(20rem,1fr))]" : "grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(14.5rem,1fr))]"}`}>
+                {lista.map((comparada) => <li key={obtenerIdReceta(comparada.receta)}><PiezaReceta comparada={comparada} tamano={tamano} /></li>)}
+              </ul>
+            </section>
+          ))}
+          {visibles.length === 0 && (
+            <EstadoVacio titulo="No hay recetas con esos filtros" texto="Probá con más tiempo o con otra palabra.">
+              <Boton type="button" variante="outline" onClick={() => setParametros({}, { replace: true })}>Quitar los filtros</Boton>
+            </EstadoVacio>
+          )}
+        </>
       )}
-
-      <FiltrosRecetas filtros={filtros} categorias={categorias} onChange={(datos) => dispatch(actualizarFiltrosRecetas(datos))} />
-
-      {cargando && (
-        <div className="mb-4 flex items-center gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-medium text-stone-600">
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-stone-300 border-t-orange-500" />
-          Cargando recetas...
-        </div>
-      )}
-
-      <MensajeError mensaje={error} />
-
-      {!cargando && recetasFiltradas.length === 0 && (
-        <EstadoVacio titulo="No hay recetas para mostrar" texto="Cuando la API devuelva recetas internas, van a aparecer en esta seccion." />
-      )}
-
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {recetasFiltradas.map((receta) => {
-          const recetaId = obtenerIdReceta(receta);
-          const categoriaId = obtenerIdCategoriaReceta(receta);
-          const recetaPropia = misRecetas.find((item) => obtenerIdReceta(item) === recetaId);
-          const usuarioReceta = completarAutorReceta(recetaPropia || receta, usuario);
-
-          return (
-            <TarjetaReceta
-              key={recetaId}
-              receta={{ ...receta, usuario: usuarioReceta }}
-              categoria={receta.categoriaId?.nombre ? receta.categoriaId : categorias.find((c) => c.id === categoriaId || c._id === categoriaId)}
-              usuarioActual={usuario}
-              compacto
-            />
-          );
-        })}
-      </div>
     </div>
   );
 }
