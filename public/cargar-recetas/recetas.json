@@ -1,0 +1,421 @@
+[
+ {
+  "id": "tortilla",
+  "titulo": "Tortilla de papas",
+  "categoria": "Minutas",
+  "min": 50,
+  "porciones": 4,
+  "dificultad": "media",
+  "descripcion": "Dorada por fuera y jugosa en el medio. La paciencia va en las papas, no en darla vuelta.",
+  "ingredientes": [
+   "4 papas medianas",
+   "6 huevos",
+   "1 cebolla grande",
+   "300 ml de aceite",
+   "Sal"
+  ],
+  "pasos": [
+   "Pelá las papas y cortalas en rodajas finas. Cortá la cebolla en tiras.",
+   "Cociná las papas y la cebolla en el aceite, a fuego medio, durante 20 minutos. Tienen que quedar tiernas, sin dorarse.",
+   "Escurrilas bien. Batí los huevos con sal, mezclá todo y dejalo reposar 10 minutos.",
+   "Calentá una sartén con una cucharada del aceite, volcá la mezcla y cociná 4 minutos, hasta que los bordes estén firmes.",
+   "Tapá la sartén con un plato, dala vuelta y deslizala otra vez. Cociná 3 minutos más."
+  ],
+  "foto": false
+ },
+ {
+  "id": "shakshuka",
+  "titulo": "Huevos en salsa de tomate",
+  "categoria": "Minutas",
+  "min": 35,
+  "porciones": 2,
+  "dificultad": "facil",
+  "descripcion": "Una sola sartén, que va directo a la mesa. El pan para mojar no es opcional.",
+  "ingredientes": [
+   "4 huevos",
+   "1 lata de tomate triturado (400 g)",
+   "1 cebolla",
+   "2 dientes de ajo",
+   "1 cucharadita de pimentón",
+   "Aceite",
+   "Sal"
+  ],
+  "pasos": [
+   "Picá la cebolla y el ajo.",
+   "Cociná la cebolla en aceite, a fuego medio, durante 8 minutos. Sumá el ajo y el pimentón y revolvé.",
+   "Agregá el tomate y sal. Cociná 12 minutos, hasta que la salsa espese.",
+   "Hacé cuatro huecos con una cuchara y poné un huevo en cada uno.",
+   "Tapá y cociná 6 minutos, hasta que la clara esté firme. Si te gusta la yema cocida, dejalo un poco más."
+  ],
+  "foto": true
+ },
+ {
+  "id": "lentejas",
+  "titulo": "Guiso de lentejas",
+  "categoria": "Guisos y sopas",
+  "min": 75,
+  "porciones": 6,
+  "dificultad": "facil",
+  "descripcion": "Para un día frío, y para el día después, que es cuando está mejor.",
+  "ingredientes": [
+   "400 g de lentejas",
+   "2 papas",
+   "2 zanahorias",
+   "1 cebolla",
+   "2 dientes de ajo",
+   "1 lata de tomate triturado (400 g)",
+   "1 cucharada de pimentón",
+   "Aceite",
+   "Sal"
+  ],
+  "pasos": [
+   "Enjuagá las lentejas. Picá la cebolla, el ajo y las zanahorias.",
+   "Cociná la verdura picada en aceite, a fuego medio, durante 10 minutos.",
+   "Sumá el pimentón, el tomate y las lentejas. Cubrí con agua, tres dedos por encima.",
+   "Cociná a fuego bajo y con tapa durante 25 minutos. Si se seca, agregá agua caliente.",
+   "Agregá las papas en cubos y cociná 20 minutos más, hasta que todo esté tierno. Poné la sal al final."
+  ],
+  "foto": true
+ },
+ {
+  "id": "sopa",
+  "titulo": "Sopa de zapallo",
+  "categoria": "Guisos y sopas",
+  "min": 45,
+  "porciones": 4,
+  "dificultad": "facil",
+  "descripcion": "Cremosa sin crema: la textura se la da la papa.",
+  "ingredientes": [
+   "1 kg de zapallo",
+   "1 papa",
+   "1 cebolla",
+   "2 dientes de ajo",
+   "Aceite",
+   "Sal",
+   "Pimienta"
+  ],
+  "pasos": [
+   "Pelá el zapallo y la papa y cortalos en cubos. Picá la cebolla y el ajo.",
+   "Cociná la cebolla y el ajo en aceite, a fuego medio, durante 6 minutos.",
+   "Sumá el zapallo y la papa y cubrí justo con agua. Cociná 25 minutos, hasta que se deshagan con un tenedor.",
+   "Procesá todo hasta que quede liso. Si está muy espesa, agregá agua caliente. Probá la sal y sumá pimienta."
+  ],
+  "foto": true
+ },
+ {
+  "id": "pollo",
+  "titulo": "Pollo al horno con papas",
+  "categoria": "Al horno",
+  "min": 75,
+  "porciones": 4,
+  "dificultad": "facil",
+  "descripcion": "Quince minutos de trabajo y el resto lo hace el horno.",
+  "ingredientes": [
+   "4 patas con muslo de pollo",
+   "6 papas",
+   "1 limón",
+   "4 dientes de ajo",
+   "1 cucharadita de pimentón",
+   "Aceite",
+   "Sal"
+  ],
+  "pasos": [
+   "Prendé el horno a 200 °C. Cortá las papas en gajos, con cáscara y bien lavadas.",
+   "Secá el pollo con papel de cocina. Frotalo con aceite, pimentón, sal y el jugo del limón.",
+   "Poné las papas y los ajos sin pelar en una asadera, con aceite y sal. Acomodá el pollo arriba.",
+   "Horneá 50 minutos. Está listo cuando la piel está dorada y, al pinchar el muslo, el jugo sale transparente.",
+   "Dejá reposar el pollo 5 minutos antes de servir."
+  ],
+  "foto": true
+ },
+ {
+  "id": "fideos",
+  "titulo": "Fideos con ajo y aceite",
+  "categoria": "Pastas",
+  "min": 20,
+  "porciones": 2,
+  "dificultad": "facil",
+  "descripcion": "Lo que se cocina cuando parece que no hay nada para cocinar.",
+  "ingredientes": [
+   "200 g de spaghetti",
+   "4 dientes de ajo",
+   "5 cucharadas de aceite de oliva",
+   "1 pizca de ají molido",
+   "Perejil picado",
+   "Sal"
+  ],
+  "pasos": [
+   "Poné a hervir abundante agua con sal.",
+   "Cortá el ajo en láminas y doralo en el aceite, a fuego bajo, durante 4 minutos. Apagá antes de que se oscurezca y sumá el ají molido.",
+   "Cociná los fideos durante 8 minutos, o un poco menos de lo que diga el paquete. Antes de colarlos, guardá una taza del agua.",
+   "Pasá los fideos a la sartén con un chorro de esa agua y mezclá a fuego fuerte hasta que la salsa se pegue. Terminá con perejil."
+  ],
+  "foto": false
+ },
+ {
+  "id": "garbanzos",
+  "titulo": "Ensalada de garbanzos",
+  "categoria": "Ensaladas",
+  "min": 15,
+  "porciones": 2,
+  "dificultad": "facil",
+  "descripcion": "Sin prender el fuego. Aguanta bien en la vianda.",
+  "ingredientes": [
+   "1 lata de garbanzos (400 g)",
+   "2 tomates",
+   "1/2 cebolla",
+   "1 limón",
+   "Aceite de oliva",
+   "Sal"
+  ],
+  "pasos": [
+   "Enjuagá los garbanzos y escurrilos bien.",
+   "Cortá los tomates en cubos y la cebolla bien fina.",
+   "Mezclá todo con el jugo del limón, aceite de oliva y sal.",
+   "Dejala reposar 5 minutos antes de comer, para que tome gusto."
+  ],
+  "foto": true
+ },
+ {
+  "id": "noquis",
+  "titulo": "Ñoquis de papa",
+  "categoria": "Pastas",
+  "min": 90,
+  "porciones": 4,
+  "dificultad": "media",
+  "descripcion": "Para el 29, o para cualquier domingo con tiempo.",
+  "ingredientes": [
+   "1 kg de papas",
+   "300 g de harina",
+   "1 huevo",
+   "1 lata de tomate triturado (400 g)",
+   "2 dientes de ajo",
+   "Aceite",
+   "Sal"
+  ],
+  "pasos": [
+   "Herví las papas enteras y con cáscara durante 35 minutos, hasta que el cuchillo entre fácil.",
+   "Mientras tanto, dorá el ajo picado en aceite, sumá el tomate y sal y cociná la salsa 20 minutos a fuego bajo.",
+   "Pelá las papas todavía calientes y hacelas puré, sin grumos. Dejalo entibiar 10 minutos.",
+   "Mezclá el puré con el huevo, sal y la harina. Uní sin amasar de más: si la trabajás mucho, quedan duros.",
+   "Hacé rollitos de un dedo de ancho, cortalos y marcalos con un tenedor.",
+   "Hervilos en tandas, en agua con sal. Cuando flotan, están. Sacalos y servilos con la salsa."
+  ],
+  "foto": false
+ },
+ {
+  "id": "arroz",
+  "titulo": "Arroz con pollo",
+  "categoria": "Arroces",
+  "min": 65,
+  "porciones": 4,
+  "dificultad": "facil",
+  "descripcion": "Todo en la misma olla. El arroz se queda con el gusto del pollo.",
+  "ingredientes": [
+   "4 muslos de pollo",
+   "300 g de arroz",
+   "1 cebolla",
+   "1 morrón",
+   "1 zanahoria",
+   "2 dientes de ajo",
+   "750 ml de caldo caliente",
+   "1 cucharadita de pimentón",
+   "Aceite",
+   "Sal"
+  ],
+  "pasos": [
+   "Salá los muslos y doralos en aceite, a fuego fuerte, durante 10 minutos, dándolos vuelta. Reservalos.",
+   "En la misma olla, cociná la cebolla, el morrón y la zanahoria picados durante 8 minutos.",
+   "Sumá el ajo, el pimentón y el arroz y revolvé un momento.",
+   "Agregá el caldo y el pollo. Tapá y cociná a fuego bajo durante 25 minutos, sin revolver.",
+   "Apagá y dejalo tapado 5 minutos antes de servir."
+  ],
+  "foto": true
+ },
+ {
+  "id": "milanesa",
+  "titulo": "Milanesas de carne",
+  "categoria": "Minutas",
+  "min": 35,
+  "porciones": 4,
+  "dificultad": "facil",
+  "descripcion": "Las de siempre, con ajo y perejil en el huevo. Sobran para el sándwich del otro día.",
+  "ingredientes": [
+   "600 g de nalga en bifes finos",
+   "2 huevos",
+   "300 g de pan rallado",
+   "1 diente de ajo",
+   "2 cucharadas de perejil picado",
+   "1 limón",
+   "Aceite para freír",
+   "Sal"
+  ],
+  "pasos": [
+   "Batí los huevos con el ajo picado, el perejil y sal.",
+   "Pasá cada bife por el huevo y después por el pan rallado, apretando con la mano. Dejalos en un plato.",
+   "Calentá dos dedos de aceite en una sartén. Está listo cuando una miga de pan burbujea apenas la tirás.",
+   "Freí las milanesas de a dos, 3 minutos de cada lado, hasta que estén doradas.",
+   "Escurrilas en papel de cocina y servilas con el limón."
+  ],
+  "foto": true
+ },
+ {
+  "id": "empanadas",
+  "titulo": "Empanadas de carne",
+  "categoria": "Al horno",
+  "min": 75,
+  "porciones": 4,
+  "dificultad": "media",
+  "descripcion": "Jugosas por la cebolla. El relleno frío es lo que hace que no se abran.",
+  "ingredientes": [
+   "12 tapas de empanada",
+   "500 g de carne picada",
+   "3 cebollas",
+   "2 huevos duros",
+   "1 huevo batido",
+   "1 cucharada de pimentón",
+   "1 cucharadita de comino",
+   "Aceite",
+   "Sal"
+  ],
+  "pasos": [
+   "Cociná la cebolla picada en aceite, a fuego medio, durante 12 minutos.",
+   "Sumá la carne y cociná 8 minutos, separándola con la cuchara. Apagá y condimentá con pimentón, comino y sal.",
+   "Agregá los huevos duros picados y dejá enfriar el relleno en la heladera durante 20 minutos.",
+   "Prendé el horno a 220 °C. Poné una cucharada de relleno en cada tapa, mojá el borde con agua y cerralas con repulgue.",
+   "Pintalas con huevo batido y horneá 18 minutos, hasta que estén doradas."
+  ],
+  "foto": true
+ },
+ {
+  "id": "tarta",
+  "titulo": "Tarta de espinaca y queso",
+  "categoria": "Al horno",
+  "min": 75,
+  "porciones": 6,
+  "dificultad": "facil",
+  "descripcion": "Fría al otro día es tan buena como recién hecha. Va bien con una ensalada.",
+  "ingredientes": [
+   "1 tapa de tarta",
+   "500 g de espinaca",
+   "1 cebolla",
+   "3 huevos",
+   "200 ml de crema de leche",
+   "150 g de queso rallado",
+   "Nuez moscada",
+   "Aceite",
+   "Sal"
+  ],
+  "pasos": [
+   "Lavá la espinaca y cocinala en una olla con tapa, sin agua, durante 4 minutos. Dejala enfriar, escurrila muy bien y picala.",
+   "Cociná la cebolla picada en aceite, a fuego medio, durante 8 minutos.",
+   "Batí los huevos con la crema, nuez moscada y sal. Sumá la espinaca, la cebolla y la mitad del queso.",
+   "Prendé el horno a 190 °C. Forrá el molde con la tapa y pinchala con un tenedor.",
+   "Volcá el relleno, cubrí con el resto del queso y horneá 35 minutos, hasta que el centro esté firme y dorado.",
+   "Dejala reposar 10 minutos antes de cortar."
+  ],
+  "foto": true
+ },
+ {
+  "id": "panqueques",
+  "titulo": "Panqueques con dulce de leche",
+  "categoria": "Postres",
+  "min": 50,
+  "porciones": 4,
+  "dificultad": "facil",
+  "descripcion": "El primero siempre sale mal. Es para quien cocina.",
+  "ingredientes": [
+   "125 g de harina",
+   "2 huevos",
+   "250 ml de leche",
+   "20 g de manteca derretida",
+   "300 g de dulce de leche",
+   "1 pizca de sal"
+  ],
+  "pasos": [
+   "Batí los huevos con la harina y la sal. Sumá la leche de a poco y después la manteca, hasta que no haya grumos.",
+   "Dejá descansar la mezcla 20 minutos.",
+   "Calentá una sartén apenas enmantecada. Poné un cucharón chico de mezcla y girala para cubrir el fondo.",
+   "Cocinalo 1 minuto, dalo vuelta cuando se despeguen los bordes y dejalo unos segundos más. Repetí con el resto.",
+   "Untalos con dulce de leche y doblalos. Si hay helado de crema en el freezer, este es el momento."
+  ],
+  "foto": true
+ },
+ {
+  "id": "flan",
+  "titulo": "Flan casero",
+  "categoria": "Postres",
+  "min": 330,
+  "porciones": 8,
+  "dificultad": "media",
+  "descripcion": "Con o sin agujeritos es una discusión de cada familia. Mejor hacerlo el día anterior.",
+  "ingredientes": [
+   "1 litro de leche",
+   "8 huevos",
+   "350 g de azúcar",
+   "1 cucharadita de esencia de vainilla"
+  ],
+  "pasos": [
+   "Prendé el horno a 170 °C. Derretí 150 g del azúcar en una olla, a fuego medio, hasta que tenga color ámbar. Cubrí el molde con ese caramelo. Cuidado: quema mucho.",
+   "Calentá la leche con la vainilla, sin que hierva.",
+   "Mezclá los huevos con el resto del azúcar, sin hacer espuma, y sumá la leche tibia de a poco.",
+   "Colá la mezcla en el molde. Horneá a baño María durante 60 minutos, hasta que el centro tiemble apenas.",
+   "Dejalo entibiar y llevalo a la heladera 4 horas. Pasá un cuchillo por el borde y dalo vuelta sobre un plato."
+  ],
+  "foto": true
+ },
+ {
+  "id": "budin",
+  "titulo": "Budín de pan",
+  "categoria": "Postres",
+  "min": 100,
+  "porciones": 8,
+  "dificultad": "facil",
+  "descripcion": "El mejor destino para el pan de ayer.",
+  "ingredientes": [
+   "400 g de pan del día anterior",
+   "1 litro de leche",
+   "4 huevos",
+   "250 g de azúcar",
+   "1 cucharadita de esencia de vainilla"
+  ],
+  "pasos": [
+   "Cortá el pan en trozos y dejalo en remojo en la leche durante 15 minutos.",
+   "Prendé el horno a 180 °C. Derretí 100 g del azúcar en una olla, a fuego medio, hasta que tenga color ámbar. Cubrí el molde con ese caramelo. Cuidado: quema mucho.",
+   "Procesá el pan con la leche, los huevos, el resto del azúcar y la vainilla.",
+   "Volcá la mezcla en el molde y horneá a baño María durante 60 minutos. Está cuando el cuchillo sale limpio.",
+   "Dejalo entibiar 15 minutos antes de desmoldar."
+  ],
+  "foto": true
+ },
+ {
+  "id": "zanahoria",
+  "titulo": "Torta de zanahoria",
+  "categoria": "Postres",
+  "min": 110,
+  "porciones": 10,
+  "dificultad": "facil",
+  "descripcion": "Húmeda, con canela y una cobertura de queso crema que se hace sin batidora.",
+  "ingredientes": [
+   "3 zanahorias (300 g)",
+   "3 huevos",
+   "200 g de azúcar",
+   "150 ml de aceite",
+   "250 g de harina",
+   "2 cucharaditas de polvo de hornear",
+   "1 cucharadita de canela",
+   "200 g de queso crema",
+   "80 g de azúcar impalpable",
+   "1 puñado de nueces"
+  ],
+  "pasos": [
+   "Prendé el horno a 180 °C. Enmantecá y enhariná un molde. Rallá fina la zanahoria.",
+   "Batí los huevos con el azúcar y el aceite. Sumá la zanahoria.",
+   "Agregá la harina, el polvo de hornear y la canela. Mezclá solo hasta que no se vea harina.",
+   "Volcá en el molde y horneá 45 minutos. Está cuando un palillo sale limpio.",
+   "Desmoldala y dejala enfriar 40 minutos. Si está tibia, la cobertura se derrite.",
+   "Mezclá el queso crema con el azúcar impalpable, untalo arriba y terminá con las nueces."
+  ],
+  "foto": true
+ }
+]

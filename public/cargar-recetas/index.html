@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Página temporal: carga las primeras recetas con la sesión abierta. Se borra después de usarla. -->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Cargar las recetas | La Mesada</title>
+    <style>
+      body { margin: 0; font: 1.0625rem/1.5 "Gabarito Variable", system-ui, sans-serif; color: #10163a; }
+      header { background: #1d43c6; color: #fff; padding: 2rem max(4vw, 1rem); }
+      h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; }
+      header p { max-width: 50ch; color: #dfe6ff; margin: 0.75rem 0 0; }
+      main { padding: 2rem max(4vw, 1rem) 4rem; }
+      button { min-height: 3.25rem; padding: 0 1.75rem; border: 0; border-radius: 0.75rem; background: #ffcf33; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+      button:disabled { background: #e6ecfb; color: #4b5275; cursor: default; }
+      :focus-visible { outline: 3px solid #0f2473; outline-offset: 2px; }
+      a { color: inherit; font-weight: 600; }
+      #aviso { max-width: 55ch; font-weight: 600; }
+      #aviso.mal { color: #b3182d; }
+      ol { padding-left: 1.75rem; }
+      li span { color: #0b6b3a; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Cargar las recetas</h1>
+      <p>Sube 16 recetas con sus fotos a tu cuenta y las publica. Si alguna ya está, no la repite.</p>
+    </header>
+    <main>
+      <p id="cuenta"></p>
+      <button id="cargar" type="button" hidden>Cargar y publicar</button>
+      <p id="aviso" role="status"></p>
+      <ol id="lista"></ol>
+    </main>
+    <script type="module">
+      const API = location.hostname === "127.0.0.1" ? "http://127.0.0.1:3999/v1" : "https://obl-full-stack-back-end.vercel.app/v1";
+      const CATEGORIAS = {
+        "Minutas": "Platos rápidos para cualquier día",
+        "Guisos y sopas": "De olla, para cuando hace frío",
+        "Pastas": "Secas y caseras",
+        "Arroces": "Todo en una olla",
+        "Al horno": "El horno hace casi todo el trabajo",
+        "Ensaladas": "Frescas y sin prender el fuego",
+        "Postres": "Para terminar, o para la merienda",
+      };
+      const $ = (id) => document.getElementById(id);
+      const token = localStorage.getItem("token");
+      let usuario = null;
+      try { usuario = JSON.parse(localStorage.getItem("usuario")); } catch { /* sin sesión */ }
+
+      const pedir = async (metodo, ruta, cuerpo) => {
+        const esForm = cuerpo instanceof FormData;
+        let respuesta;
+        try {
+          respuesta = await fetch(API + ruta, {
+            method: metodo,
+            headers: { Authorization: `Bearer ${token}`, ...(cuerpo && !esForm && { "Content-Type": "application/json" }) },
+            body: esForm ? cuerpo : cuerpo && JSON.stringify(cuerpo),
+          });
+        } catch {
+          throw new Error("No hay conexión con La Mesada. Revisá internet.");
+        }
+        const datos = await respuesta.json().catch(() => ({}));
+        if (respuesta.ok) return datos;
+        const mensaje = datos.error ?? datos.message;
+        if (respuesta.status === 401 || mensaje === "Token inválido") throw new Error("Tu sesión venció. Volvé a ingresar y abrí esta página otra vez.");
+        throw Object.assign(new Error(typeof mensaje === "string" ? mensaje : `La API respondió ${respuesta.status}`), { estado: respuesta.status });
+      };
+      const comoLista = (datos) => (Array.isArray(datos) ? datos : datos?.results ?? []);
+      const avisar = (texto, mal = false) => { $("aviso").textContent = texto; $("aviso").classList.toggle("mal", mal); };
+
+      const recetas = await (await fetch("/cargar-recetas/recetas.json")).json();
+      const filas = new Map(recetas.map(({ titulo }) => {
+        const fila = $("lista").appendChild(document.createElement("li"));
+        fila.append(`${titulo} `, document.createElement("span"));
+        return [titulo, fila.lastChild];
+      }));
+
+      if (!token || !usuario) {
+        $("cuenta").innerHTML = 'Primero <a href="/login">ingresá con tu cuenta</a> y después volvé a abrir esta página.';
+      } else if (usuario.rol !== "chef") {
+        $("cuenta").textContent = "Tu cuenta es solo para cocinar. Para publicar recetas hace falta una cuenta de «Cocinar y publicar».";
+      } else {
+        $("cuenta").textContent = `Van a aparecer como «Receta de ${usuario.nombre}».${usuario.plan === "premium" ? "" : " Tu cuenta pasa a Premium, que es gratis, porque Plus guarda hasta 4."}`;
+        $("cargar").hidden = false;
+      }
+
+      $("cargar").addEventListener("click", async () => {
+        $("cargar").disabled = true;
+        avisar("Cargando. No cierres esta página.");
+        try {
+          if (usuario.plan !== "premium") {
+            await pedir("PATCH", "/usuarios/plan", { plan: "premium" }).catch((error) => { if (error.estado !== 409) throw error; });
+            usuario = { ...usuario, plan: "premium" };
+            localStorage.setItem("usuario", JSON.stringify(usuario));
+          }
+          const propias = new Map();
+          for (let pagina = 1, total = 1; pagina <= total; pagina += 1) {
+            const { data } = await pedir("GET", `/recetas/mis-recetas?limit=50&page=${pagina}`);
+            comoLista(data).forEach((receta) => propias.set(receta.titulo, receta));
+            total = data?.totalPages ?? 1;
+          }
+          const ids = new Map(comoLista((await pedir("GET", "/categorias")).data).map(({ nombre, _id }) => [nombre, _id]));
+
+          // Al revés, para que la primera de la lista quede como la más nueva.
+          for (const receta of [...recetas].reverse()) {
+            const marca = filas.get(receta.titulo);
+            const existente = propias.get(receta.titulo);
+            if (existente) {
+              if (existente.estado === "borrador") await pedir("PUT", `/recetas/${existente._id}`, { estado: "publicada" });
+              marca.textContent = existente.estado === "borrador" ? "publicada" : "ya estaba";
+              continue;
+            }
+            marca.textContent = "subiendo...";
+            if (!ids.has(receta.categoria)) {
+              const { data } = await pedir("POST", "/categorias", { nombre: receta.categoria, descripcion: CATEGORIAS[receta.categoria] });
+              ids.set(receta.categoria, data._id);
+            }
+            const form = new FormData();
+            const campos = { titulo: receta.titulo, descripcion: receta.descripcion, tiempoPreparacion: receta.min, porciones: receta.porciones, dificultad: receta.dificultad, categoriaId: ids.get(receta.categoria), estado: "publicada" };
+            Object.entries(campos).forEach(([campo, valor]) => form.append(campo, String(valor)));
+            receta.ingredientes.forEach((valor) => form.append("ingredientes", valor));
+            receta.pasos.forEach((valor) => form.append("pasos", valor));
+            if (receta.foto) form.append("imagen", await (await fetch(`/cargar-recetas/${receta.id}.jpg`)).blob(), `${receta.id}.jpg`);
+            await pedir("POST", "/recetas", form);
+            marca.textContent = "publicada";
+          }
+          avisar("Listo: tus 16 recetas están publicadas.");
+        } catch (error) {
+          filas.forEach((marca) => { if (marca.textContent === "subiendo...") marca.textContent = ""; });
+          avisar(`Se detuvo: ${error.message} Lo que ya subió queda guardado: podés tocar el botón otra vez.`, true);
+          $("cargar").disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
