@@ -1,21 +1,22 @@
-export default function Boton({ children, variante = "primario", className = "", ...props }) {
-  const variantes = {
-    primario:
-      "bg-orange-500 text-white shadow-btn hover:bg-orange-600 active:bg-orange-700 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2",
-    secundario:
-      "bg-emerald-500 text-white shadow-btn hover:bg-emerald-600 active:bg-emerald-700 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2",
-    outline:
-      "border border-stone-200 bg-white text-stone-700 shadow-card hover:border-stone-300 hover:bg-stone-50 hover:text-stone-900 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2",
-    fantasma:
-      "text-stone-600 hover:bg-stone-100 hover:text-stone-900 active:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-300 focus-visible:ring-offset-2",
-    peligro:
-      "bg-rose-500 text-white shadow-btn hover:bg-rose-600 active:bg-rose-700 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2",
-  };
+import { Link } from "react-router-dom";
+
+const VARIANTES = {
+  primario: "bg-yema text-tinta hover:bg-yema-clara",
+  secundario: "bg-azul text-white hover:bg-noche",
+  outline: "bg-white text-tinta ring-2 ring-inset ring-tinta hover:bg-azulejo",
+  fantasma: "text-tinta underline decoration-2 underline-offset-4 hover:bg-azulejo",
+  peligro: "bg-rojo text-white hover:bg-[#8f1022]",
+};
+
+// Con `to` es un enlace con aspecto de botón. Con `cargando` avisa y no se puede repetir la acción.
+export default function Boton({ children, variante = "primario", className = "", to, cargando = false, disabled = false, ...props }) {
+  const clases = `inline-flex min-h-[3rem] max-w-full items-center justify-center gap-2 rounded-control px-6 py-2.5 text-center font-bold leading-tight transition-colors duration-150 disabled:cursor-not-allowed disabled:bg-azulejo disabled:text-gris disabled:no-underline disabled:ring-0 ${VARIANTES[variante]} ${className}`;
+
+  if (to) return <Link to={to} className={clases} {...props}>{children}</Link>;
+
   return (
-    <button
-      className={`inline-flex min-h-[2.5rem] max-w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-center text-sm font-semibold leading-tight transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-40 ${variantes[variante]} ${className}`}
-      {...props}
-    >
+    <button className={clases} disabled={disabled || cargando} aria-busy={cargando || undefined} {...props}>
+      {cargando && <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />}
       {children}
     </button>
   );

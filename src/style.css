@@ -1,71 +1,69 @@
+@import "@fontsource-variable/gabarito";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color: #1c1917;
-  background: #f9f8f6;
+@layer base {
+  :root {
+    color-scheme: light;
+    --toastify-font-family: inherit;
+    --toastify-color-success: theme("colors.verde");
+    --toastify-color-error: theme("colors.rojo");
+    --toastify-color-info: theme("colors.tinta");
+    --toastify-color-warning: theme("colors.tinta");
+  }
+
+  body {
+    @apply min-h-screen min-w-[320px] overflow-x-clip bg-white text-cuerpo text-tinta antialiased;
+  }
+
+  h1:focus,
+  [data-foco]:focus {
+    outline: none;
+  }
+
+  /* Un solo foco para todo: se ve sobre blanco, azul y fotos. */
+  :focus-visible {
+    outline: 3px solid theme("colors.yema.DEFAULT");
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px theme("colors.noche");
+  }
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: #f9f8f6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  .enlace {
+    @apply font-semibold underline decoration-2 underline-offset-4 hover:decoration-4;
+  }
+
+  /* Fila que se desliza de costado en el celular. */
+  .deslizable {
+    @apply -mx-orilla flex overflow-x-auto px-orilla [scrollbar-width:none];
+  }
+
+  .deslizable::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+/* Los ingredientes viajan entre el estante y la mesada. */
+::view-transition {
+  pointer-events: none;
 }
 
-::selection {
-  background: #fed7aa;
-  color: #9a3412;
+::view-transition-group(*) {
+  animation-duration: 0.26s;
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #e7e5e4 #f9f8f6;
-}
-
-*::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
-  border-radius: 999px;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
-}
-
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Transición suave en imágenes */
-img {
-  transition: opacity 0.2s ease;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

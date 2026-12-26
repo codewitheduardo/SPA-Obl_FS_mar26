@@ -15,7 +15,7 @@ export const obtenerCandidatosFoto = (comentario, usuarioStore, esPropio) => {
 };
 
 // Avatar con fallback automático por índice cuando una URL falla
-export default function AvatarUsuario({ candidatos = [], nombre = "", className = "h-10 w-10", ringClass = "ring-2 ring-stone-100" }) {
+export default function AvatarUsuario({ candidatos = [], nombre = "", className = "h-10 w-10", ringClass = "ring-2 ring-azulejo" }) {
   const [indice, setIndice] = useState(0);
   const inicial = nombre?.charAt(0)?.toUpperCase() || "U";
   const foto = candidatos[indice];
@@ -36,7 +36,7 @@ export default function AvatarUsuario({ candidatos = [], nombre = "", className 
   }
 
   return (
-    <span className={`flex shrink-0 items-center justify-center rounded-full bg-orange-100 font-bold text-orange-700 ${className}`}>
+    <span className={`flex shrink-0 items-center justify-center rounded-full bg-azulejo font-bold text-azul ${className}`}>
       {inicial}
     </span>
   );

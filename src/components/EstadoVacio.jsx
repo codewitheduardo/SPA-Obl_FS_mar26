@@ -1,13 +1,17 @@
-import { ChefHat } from "lucide-react";
+import Dibujo from "./Dibujo.jsx";
 
-export default function EstadoVacio({ titulo, texto }) {
+// Una pantalla vacía dice qué pasa y ofrece el próximo paso (en `children`).
+export default function EstadoVacio({ titulo, texto, dibujos = ["otro"], principal = false, children }) {
+  const Titulo = principal ? "h1" : "h2";
+
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-white px-6 py-14 text-center">
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-stone-50">
-        <ChefHat size={24} className="text-stone-400" />
+    <div className="py-10">
+      <div className="mb-4 flex gap-1" aria-hidden="true">
+        {dibujos.map((clave) => <Dibujo key={clave} clave={clave} className="h-16 w-16" />)}
       </div>
-      <h3 className="text-base font-bold text-stone-700">{titulo}</h3>
-      <p className="mt-1.5 max-w-sm text-sm leading-6 text-stone-400">{texto}</p>
+      <Titulo tabIndex={principal ? -1 : undefined} className={`text-balance ${principal ? "text-titulo" : "text-seccion"}`}>{titulo}</Titulo>
+      {texto && <p className="mt-2 max-w-prose text-guia text-gris">{texto}</p>}
+      {children && <div className="mt-5 flex flex-wrap gap-3">{children}</div>}
     </div>
   );
 }
