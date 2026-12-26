@@ -47,7 +47,7 @@ export default function Perfil() {
         <AvatarUsuario foto={estado.vista ?? fotoAncho(usuario?.foto ?? "", 256)} nombre={usuario?.nombre} className="h-32 w-32 text-[3.5rem]" />
         <div>
           <ElegirFoto texto={usuario?.foto ? "Cambiar la foto" : "Elegir una foto"} alElegir={cambiarFoto} />
-          <p role="status" className="mt-2 text-nota text-gris">{estado.subiendo ? "Subiendo la foto..." : "Se ve al lado de tus comentarios."}</p>
+          <p role="status" className="mt-2 text-nota text-gris">{estado.subiendo ? "Subiendo la foto..." : "Se ve en la barra de arriba y al lado de tus comentarios."}</p>
         </div>
       </div>
       {estado.error && <div className="mt-4 max-w-2xl"><MensajeError mensaje={estado.error} /></div>}
