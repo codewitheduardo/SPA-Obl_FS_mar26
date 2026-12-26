@@ -1,43 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-// Construye lista ordenada de URLs candidatas sin duplicados ni vacíos
-export const obtenerCandidatosFoto = (comentario, usuarioStore, esPropio) => {
-  const u = comentario?.usuario || {};
-  const candidatos = [
-    u.foto,
-    u.fotoUrl,
-    comentario?.usuarioFoto,
-    comentario?.fotoUsuario,
-    // Si es el propio usuario, agrega las fotos del store como último fallback
-    ...(esPropio ? [usuarioStore?.foto, usuarioStore?.fotoUrl] : []),
-  ];
-  return [...new Set(candidatos.filter(Boolean))];
-};
+// Foto de la persona, o su inicial si no tiene o no abre.
+export default function AvatarUsuario({ foto, nombre = "", className = "h-11 w-11 text-pieza" }) {
+  const [falla, setFalla] = useState(null);
+  const clases = `shrink-0 rounded-full ${className}`;
 
-// Avatar con fallback automático por índice cuando una URL falla
-export default function AvatarUsuario({ candidatos = [], nombre = "", className = "h-10 w-10", ringClass = "ring-2 ring-azulejo" }) {
-  const [indice, setIndice] = useState(0);
-  const inicial = nombre?.charAt(0)?.toUpperCase() || "U";
-  const foto = candidatos[indice];
-
-  // Reinicia el índice si cambian los candidatos (ej. cambio de usuario)
-  useEffect(() => { setIndice(0); }, [candidatos.join("|")]);
-
-  if (foto) {
-    return (
-      <img
-        src={foto}
-        alt={nombre}
-        referrerPolicy="no-referrer"
-        className={`shrink-0 rounded-full object-cover ${className} ${ringClass}`}
-        onError={() => setIndice((i) => i + 1)}
-      />
-    );
+  if (foto && falla !== foto) {
+    return <img src={foto} alt="" referrerPolicy="no-referrer" onError={() => setFalla(foto)} className={`object-cover ${clases}`} />;
   }
-
-  return (
-    <span className={`flex shrink-0 items-center justify-center rounded-full bg-azulejo font-bold text-azul ${className}`}>
-      {inicial}
-    </span>
-  );
+  return <span aria-hidden="true" className={`grid place-items-center bg-azulejo font-bold text-azul ${clases}`}>{(nombre.trim()[0] ?? "?").toUpperCase()}</span>;
 }

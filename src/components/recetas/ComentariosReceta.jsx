@@ -54,7 +54,7 @@ function Comentario({ comentario, propio, alEditar, alBorrar }) {
   return (
     <li className="py-5">
       <div className="flex items-center gap-3">
-        <AvatarUsuario candidatos={[comentario.usuario?.foto].filter(Boolean)} nombre={nombre} className="h-11 w-11" ringClass="" />
+        <AvatarUsuario foto={comentario.usuario?.foto} nombre={nombre} />
         <div>
           <p className="font-bold">{nombre}{propio && " (vos)"}</p>
           <p className="flex flex-wrap items-center gap-x-2 text-nota text-gris"><Estrellas valor={comentario.valoracion} />{formatearFecha(comentario.createdAt)}</p>
