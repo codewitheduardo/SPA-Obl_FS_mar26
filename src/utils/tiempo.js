@@ -1,17 +1,17 @@
 const NUMEROS = { un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, diez: 10, quince: 15, veinte: 20, treinta: 30 };
 const CIFRA = `(\\d+|${Object.keys(NUMEROS).join("|")})`;
 const aNumero = (texto) => NUMEROS[texto] ?? Number(texto);
-const RANGO = "(?:\\s*(?:-|–|a|o)\\s*\\d+)?";
+const RANGO = "(?:\\s*(?:-|–|a|o|to|or)\\s*\\d+)?";
 
-// Minutos que nombra un paso, o null. En un rango ("10 a 15 minutos") avisa al llegar al primero.
+// Minutos que nombra un paso, en español o en inglés, o null. En un rango ("10 a 15 minutos") avisa al llegar al primero.
 export const minutosDelPaso = (paso) => {
   const texto = String(paso ?? "").toLowerCase();
-  const horas = texto.match(new RegExp(`\\b${CIFRA}${RANGO}\\s*(?:horas?|hs?)\\b(\\s+y\\s+media)?`));
-  const minutos = texto.match(new RegExp(`\\b${CIFRA}${RANGO}\\s*(?:minutos?|mins?)\\b`));
+  const horas = texto.match(new RegExp(`\\b${CIFRA}${RANGO}\\s*(?:horas?|hours?|hrs?|hs?)\\b(\\s+y\\s+media)?`));
+  const minutos = texto.match(new RegExp(`\\b${CIFRA}${RANGO}\\s*(?:minutos?|minutes?|mins?)\\b`));
 
   if (horas) {
     const base = aNumero(horas[1]) * 60 + (horas[2] ? 30 : 0);
-    const seguido = texto.slice(horas.index + horas[0].length).match(/^\s*(?:y|con)?\s*(\d+)\s*(?:minutos?|mins?)\b/);
+    const seguido = texto.slice(horas.index + horas[0].length).match(/^\s*(?:y|con|and)?\s*(\d+)\s*(?:minutos?|minutes?|mins?)\b/);
     return base + (seguido ? Number(seguido[1]) : 0);
   }
   if (minutos) return aNumero(minutos[1]);

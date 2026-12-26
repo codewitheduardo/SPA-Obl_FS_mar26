@@ -13,7 +13,7 @@ const claseBoton = "rounded-foto font-bold disabled:cursor-not-allowed disabled:
 
 // Un paso por pantalla, con botones para manos ocupadas. Al salir, el avance y los
 // temporizadores siguen: se puede consultar la receta y volver.
-export default function ModoCocina({ titulo, pasos, ingredientes, abierto, alCerrar, alTerminar }) {
+export default function ModoCocina({ titulo, pasos, ingredientes, idioma, abierto, alCerrar, alTerminar }) {
   const dialogo = useRef(null);
   const texto = useRef(null);
   const [paso, setPaso] = useState(0);
@@ -55,7 +55,7 @@ export default function ModoCocina({ titulo, pasos, ingredientes, abierto, alCer
       className="m-0 hidden h-full max-h-none w-full max-w-none flex-col overflow-y-auto border-0 bg-azul p-0 text-white open:flex"
     >
       <header className="flex items-center justify-between gap-4 px-[max(5vw,1rem)] py-3">
-        <p className="truncate font-bold">{titulo}</p>
+        <p lang={idioma} className="truncate font-bold">{titulo}</p>
         <button type="button" onClick={alCerrar} className="enlace min-h-[2.75rem] px-3">Salir</button>
       </header>
 
@@ -78,7 +78,7 @@ export default function ModoCocina({ titulo, pasos, ingredientes, abierto, alCer
 
       <div className="flex max-w-[68rem] flex-1 flex-col justify-center px-[max(5vw,1rem)] py-5">
         <p className="text-niebla">Paso {paso + 1} de {pasos.length}</p>
-        <p ref={texto} tabIndex={-1} data-foco className="mt-2 text-pretty text-[clamp(1.8rem,4.6vw,3.6rem)] font-semibold leading-[1.16] [overflow-wrap:anywhere]">{pasos[paso]}</p>
+        <p ref={texto} lang={idioma} tabIndex={-1} data-foco className="mt-2 text-pretty text-[clamp(1.8rem,4.6vw,3.6rem)] font-semibold leading-[1.16] [overflow-wrap:anywhere]">{pasos[paso]}</p>
         {minutos && (
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
             <span role="timer" aria-live="off" className={`text-[3.25rem] font-bold leading-none tabular-nums ${actual?.resta === 0 ? "text-yema" : ""}`}>
@@ -91,7 +91,7 @@ export default function ModoCocina({ titulo, pasos, ingredientes, abierto, alCer
 
       <details className="px-[max(5vw,1rem)]">
         <summary className="cursor-pointer py-3 font-semibold">Ingredientes</summary>
-        <ul className="max-w-2xl gap-8 pb-3 sm:columns-2">{ingredientes.map((ingrediente, i) => <li key={i}>{ingrediente}</li>)}</ul>
+        <ul lang={idioma} className="max-w-2xl gap-8 pb-3 sm:columns-2">{ingredientes.map((ingrediente, i) => <li key={i}>{ingrediente}</li>)}</ul>
       </details>
       <footer className="flex gap-3 px-[max(5vw,1rem)] pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-2">
         <button type="button" disabled={paso === 0} onClick={() => setPaso(paso - 1)} className={`${claseBoton} min-h-[4.75rem] flex-1 bg-noche text-pieza`}>Anterior</button>
