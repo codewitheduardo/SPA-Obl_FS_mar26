@@ -4,7 +4,7 @@ import EstadoVacio from "../components/EstadoVacio.jsx";
 import MensajeError from "../components/MensajeError.jsx";
 import Mesada from "../components/mesada/Mesada.jsx";
 import FilaReceta from "../components/recetas/FilaReceta.jsx";
-import { useRecetas } from "../hooks/useRecetas.js";
+import { useRecetas } from "../hooks/listas.js";
 import { useTitulo } from "../hooks/useTitulo.js";
 import { nombreDeClave, ordenarPorMesada } from "../utils/despensa.js";
 import { obtenerIdReceta } from "../utils/recetas.js";
@@ -37,9 +37,11 @@ const Esqueleto = () => (
 export default function Inicio() {
   useTitulo("");
   const { claves, propia } = useSelector((state) => state.mesada);
-  const { recetas, cargando, error, listo, recargar } = useRecetas();
+  const { items: recetas, cargando, error, listo, recargar } = useRecetas();
   const sirven = ordenarPorMesada(recetas, claves).filter(({ usa }) => usa > 0);
   const [primera, ...otras] = sirven.slice(0, CUANTAS);
+
+  const titulo = resumen({ claves, sirven });
 
   return (
     <div className="grid flex-1 grid-cols-1 max-lg:content-start lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
@@ -59,7 +61,8 @@ export default function Inicio() {
         )}
         {recetas.length > 0 && (
           <>
-            <h2 role="status" className="mb-5 text-balance text-seccion">{resumen({ claves, sirven })}</h2>
+            <h2 className="mb-5 text-balance text-seccion">{titulo}</h2>
+            <p role="status" className="sr-only">{titulo}</p>
             {primera && <FilaReceta key={obtenerIdReceta(primera.receta)} comparada={primera} principal />}
             {otras.map((comparada) => <FilaReceta key={obtenerIdReceta(comparada.receta)} comparada={comparada} />)}
             <p className="mt-4"><Link to="/recetas" className="enlace inline-flex min-h-[2.75rem] items-center">Ver todas las recetas</Link></p>

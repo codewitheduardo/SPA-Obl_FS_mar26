@@ -7,7 +7,7 @@ import EstadoVacio from "../components/EstadoVacio.jsx";
 import MensajeError from "../components/MensajeError.jsx";
 import Selector from "../components/Selector.jsx";
 import PiezaReceta from "../components/recetas/PiezaReceta.jsx";
-import { useRecetas } from "../hooks/useRecetas.js";
+import { useRecetas } from "../hooks/listas.js";
 import { useTitulo } from "../hooks/useTitulo.js";
 import { nombreDeClave, ordenarPorMesada } from "../utils/despensa.js";
 import { filtrarRecetas, obtenerIdReceta } from "../utils/recetas.js";
@@ -27,7 +27,7 @@ export default function Recetas() {
   useTitulo("Recetas");
   const [parametros, setParametros] = useSearchParams();
   const claves = useSelector((state) => state.mesada.claves);
-  const { recetas, cargando, error, listo, recargar } = useRecetas();
+  const { items: recetas, cargando, error, listo, recargar } = useRecetas();
 
   // Los filtros viven en la dirección: se pueden compartir y el botón Atrás los respeta.
   const filtros = { buscar: parametros.get("buscar") ?? "", tiempo: parametros.get("tiempo") ?? "", categoria: parametros.get("categoria") ?? "" };

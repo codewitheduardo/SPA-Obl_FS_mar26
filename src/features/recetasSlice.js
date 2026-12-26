@@ -1,68 +1,46 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { esRecetaBorrador } from "../utils/recetas.js";
+import { esRecetaBorrador, obtenerIdReceta } from "../utils/recetas.js";
+import { cerrarSesion } from "./authSlice.js";
+
+const sinReceta = (lista, id) => lista.filter((receta) => obtenerIdReceta(receta) !== id);
 
 const recetasSlice = createSlice({
   name: "recetas",
-  initialState: {
-    items: [],
-    misRecetas: [],
-    recetaSeleccionada: null,
-    filtros: { titulo: "", categoriaId: "", dificultad: "", tiempoMaximo: "", ingrediente: "" },
-    cargando: false,
-    error: null,
-  },
+  initialState: { items: [], listo: false, error: null, recetaSeleccionada: null },
   reducers: {
     iniciarCargaRecetas: (state) => {
-      state.cargando = true;
       state.error = null;
     },
     guardarRecetas: (state, action) => {
-      state.cargando = false;
-      state.items = action.payload.filter((receta) => !esRecetaBorrador(receta));
+      state.items = action.payload;
+      state.listo = true;
     },
-    guardarMisRecetas: (state, action) => {
-      state.cargando = false;
-      state.misRecetas = action.payload;
-      const idsBorrador = new Set(action.payload.filter(esRecetaBorrador).map((receta) => receta._id || receta.id));
-      state.items = state.items.filter((receta) => !idsBorrador.has(receta._id || receta.id));
+    guardarErrorRecetas: (state, action) => {
+      state.error = action.payload;
     },
     guardarRecetaSeleccionada: (state, action) => {
       state.recetaSeleccionada = action.payload;
     },
-    guardarErrorRecetas: (state, action) => {
-      state.cargando = false;
-      state.error = action.payload;
-    },
-    actualizarFiltrosRecetas: (state, action) => {
-      state.filtros = { ...state.filtros, ...action.payload };
-    },
-    agregarReceta: (state, action) => {
-      if (!esRecetaBorrador(action.payload)) state.items.unshift(action.payload);
-      state.misRecetas.unshift(action.payload);
-    },
-    actualizarReceta: (state, action) => {
-      const id = action.payload?._id || action.payload?.id;
-      state.items = state.items
-        .filter((receta) => receta._id !== id && receta.id !== id)
-        .concat(esRecetaBorrador(action.payload) ? [] : [action.payload]);
-      state.misRecetas = state.misRecetas.map((receta) => (receta._id === id || receta.id === id ? action.payload : receta));
+    // Al publicar aparece en el listado; al pasar a borrador, sale.
+    guardarReceta: (state, action) => {
+      const id = obtenerIdReceta(action.payload);
+      const posicion = state.items.findIndex((receta) => obtenerIdReceta(receta) === id);
+      if (esRecetaBorrador(action.payload)) state.items = sinReceta(state.items, id);
+      else if (posicion >= 0) state.items[posicion] = action.payload;
+      else state.items.unshift(action.payload);
+      if (state.recetaSeleccionada && obtenerIdReceta(state.recetaSeleccionada) === id) state.recetaSeleccionada = null;
     },
     quitarReceta: (state, action) => {
-      state.items = state.items.filter((receta) => receta._id !== action.payload && receta.id !== action.payload);
-      state.misRecetas = state.misRecetas.filter((receta) => receta._id !== action.payload && receta.id !== action.payload);
+      state.items = sinReceta(state.items, action.payload);
+      state.recetaSeleccionada = null;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(cerrarSesion, (state) => {
+      state.recetaSeleccionada = null; // podía ser un borrador propio
+    });
   },
 });
 
-export const {
-  iniciarCargaRecetas,
-  guardarRecetas,
-  guardarMisRecetas,
-  guardarRecetaSeleccionada,
-  guardarErrorRecetas,
-  actualizarFiltrosRecetas,
-  agregarReceta,
-  actualizarReceta,
-  quitarReceta,
-} = recetasSlice.actions;
+export const { iniciarCargaRecetas, guardarRecetas, guardarErrorRecetas, guardarRecetaSeleccionada, guardarReceta, quitarReceta } = recetasSlice.actions;
 export default recetasSlice.reducer;

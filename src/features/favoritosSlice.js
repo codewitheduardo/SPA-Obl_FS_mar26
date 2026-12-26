@@ -1,30 +1,34 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { cerrarSesion, guardarSesion } from "./authSlice.js";
+
+const VACIO = { items: [], listo: false, error: null };
 
 const favoritosSlice = createSlice({
   name: "favoritos",
-  initialState: { items: [], cargando: false, error: null },
+  initialState: VACIO,
   reducers: {
     iniciarCargaFavoritos: (state) => {
-      state.cargando = true;
       state.error = null;
     },
     guardarFavoritos: (state, action) => {
-      state.cargando = false;
       state.items = action.payload;
+      state.listo = true;
     },
     guardarErrorFavoritos: (state, action) => {
-      state.cargando = false;
       state.error = action.payload;
     },
-    agregarFavoritoEstado: (state, action) => {
-      const yaExiste = state.items.some((favorito) => favorito.mealDbId === action.payload?.mealDbId);
-      if (!yaExiste && action.payload) state.items.push(action.payload);
+    agregarFavorito: (state, action) => {
+      const yaEsta = state.items.some(({ mealDbId }) => mealDbId === action.payload.mealDbId);
+      if (!yaEsta) state.items.unshift(action.payload);
     },
-    quitarFavoritoEstado: (state, action) => {
-      state.items = state.items.filter((favorito) => favorito.mealDbId !== action.payload);
+    quitarFavorito: (state, action) => {
+      state.items = state.items.filter(({ mealDbId }) => mealDbId !== action.payload);
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(cerrarSesion, () => VACIO).addCase(guardarSesion, () => VACIO);
   },
 });
 
-export const { iniciarCargaFavoritos, guardarFavoritos, guardarErrorFavoritos, agregarFavoritoEstado, quitarFavoritoEstado } = favoritosSlice.actions;
+export const { iniciarCargaFavoritos, guardarFavoritos, guardarErrorFavoritos, agregarFavorito, quitarFavorito } = favoritosSlice.actions;
 export default favoritosSlice.reducer;

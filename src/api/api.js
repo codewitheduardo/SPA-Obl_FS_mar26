@@ -22,6 +22,13 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+let avisarVencida = () => {};
+
+// La aplicación decide qué hacer cuando la sesión venció (App.jsx).
+export const alVencerSesion = (accion) => {
+  avisarVencida = accion;
+};
+
 api.interceptors.response.use(
   (respuesta) => respuesta,
   (error) => {
@@ -35,6 +42,11 @@ api.interceptors.response.use(
     const mensaje =
       convertirMensaje(datosError?.message || datosError?.error || datosError?.errors || datosError?.details) ||
       "No se pudo completar la acción. Probá de nuevo.";
+
+    if (error.response.status === 403 && mensaje === "Token inválido") {
+      avisarVencida();
+      return Promise.reject(Object.assign(new Error("Tu sesión venció. Volvé a ingresar para seguir."), { estado: 401 }));
+    }
 
     return Promise.reject(Object.assign(new Error(mensaje), { estado: error.response.status }));
   },
