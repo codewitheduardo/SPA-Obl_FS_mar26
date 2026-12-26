@@ -229,6 +229,7 @@ npm test
 ```text
 SPA-Obl_FS_mar26/
 ├── public/
+│   ├── apple-touch-icon.png
 │   ├── favicon.svg
 │   └── ingredientes.svg
 ├── src/
