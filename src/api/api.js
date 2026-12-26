@@ -25,11 +25,16 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (respuesta) => respuesta,
   (error) => {
-    const datosError = error.response?.data;
+    if (!error.response) {
+      return Promise.reject(
+        new Error("No pudimos conectarnos con Cook Book. Revisá tu conexión y probá de nuevo."),
+      );
+    }
+
+    const datosError = error.response.data;
     const mensaje =
       convertirMensaje(datosError?.message || datosError?.error || datosError?.errors || datosError?.details) ||
-      error.message ||
-      "No se pudo completar la accion";
+      "No se pudo completar la acción. Probá de nuevo.";
 
     return Promise.reject(new Error(mensaje));
   },

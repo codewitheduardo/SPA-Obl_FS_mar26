@@ -29,7 +29,6 @@ export default function FormularioRegistro() {
       navigate("/dashboard");
     } catch (error) {
       dispatch(guardarErrorAuth(error.message));
-      toast.error(error.message || "No se pudo registrar el usuario");
     }
   };
 

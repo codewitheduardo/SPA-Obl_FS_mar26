@@ -28,7 +28,6 @@ export default function FormularioLogin() {
       navigate("/dashboard");
     } catch (error) {
       dispatch(guardarErrorAuth(error.message));
-      toast.error(error.message || "No se pudo iniciar sesion");
     }
   };
 
@@ -43,7 +42,6 @@ export default function FormularioLogin() {
       navigate("/dashboard");
     } catch (error) {
       dispatch(guardarErrorAuth(error.message));
-      toast.error(error.message || "No se pudo iniciar con Google");
     }
   };
 
