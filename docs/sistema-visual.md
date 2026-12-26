@@ -1,4 +1,4 @@
-# Sistema visual de Cook Book
+# Sistema visual de La Mesada
 
 La idea es una mesada: ponés lo que tenés en casa y las recetas se ordenan por lo que te falta. El color fuerte, los dibujos y el movimiento están ahí; todo lo demás es tranquilo.
 

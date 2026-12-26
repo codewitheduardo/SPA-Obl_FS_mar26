@@ -1,4 +1,4 @@
-// Íconos de Cook Book: trazos en una grilla de 24, dibujados para que acompañen la letra Gabarito.
+// Íconos de La Mesada: trazos en una grilla de 24, dibujados para que acompañen la letra Gabarito.
 export const ICONOS = {
   olla: ["M4.500 10.500h15v6a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z", "M2 13h2.500M19.500 13H22", "M9 7c-1.200-1.300 1.200-2.200 0-3.500M15 7c-1.200-1.300 1.200-2.200 0-3.500"],
   libro: ["M12 6.500c-2.300-2-5.300-2.300-9-1.700V18c3.700-.6 6.700-.2 9 1.700 2.300-1.900 5.300-2.300 9-1.700V4.800c-3.700-.6-6.700-.3-9 1.700z", "M12 6.500v13.200"],

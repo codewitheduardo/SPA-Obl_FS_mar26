@@ -36,7 +36,7 @@ export default function Sistema() {
       </Bloque>
       <Bloque titulo="Letra: Gabarito">{LETRAS.map(([clase, nombre]) => <p key={clase} className={`${clase} mb-2`}>{nombre}: ñoquis con manteca</p>)}</Bloque>
       <Bloque titulo="Ingredientes"><ul className="flex flex-wrap gap-3 rounded-foto bg-azul p-5 text-white">{[...DESPENSA, { clave: "otro", nombre: "Cualquier otro" }].map(({ clave, nombre }) => <li key={clave} className="w-20 text-center text-minima font-semibold"><Dibujo clave={clave} className="mx-auto h-14 w-14" />{nombre}</li>)}</ul></Bloque>
-      <Bloque titulo="Logo"><div className="flex items-center gap-4 rounded-foto bg-azul p-5 text-destacado text-white"><Logo className="h-20 w-20" />Cook Book</div></Bloque>
+      <Bloque titulo="Logo"><div className="flex items-center gap-4 rounded-foto bg-azul p-5 text-destacado text-white"><Logo className="h-20 w-20" />La Mesada</div></Bloque>
       <Bloque titulo="Íconos"><ul className="flex flex-wrap gap-4">{Object.keys(ICONOS).map((nombre) => <li key={nombre} className="w-20 text-center text-minima"><Icono nombre={nombre} className="mx-auto h-8 w-8 text-azul" />{nombre}</li>)}</ul></Bloque>
       <Bloque titulo="Botones">
         <div className="flex flex-wrap gap-3">{["primario", "secundario", "outline", "fantasma", "peligro"].map((v) => <Boton key={v} variante={v}>{v}</Boton>)}</div>
@@ -53,7 +53,7 @@ export default function Sistema() {
         <div className="grid max-w-4xl gap-8 md:grid-cols-2"><FilaReceta comparada={comparar(EJEMPLO, ["papa", "huevo", "cebolla", "jamon"])} /><PiezaReceta comparada={comparar(EJEMPLO, ["papa"])} /></div>
         <p className="mt-5 flex gap-3"><Estrellas valor={3} /><Estrellas valor={5} /></p>
       </Bloque>
-      <Bloque titulo="Error"><MensajeError mensaje="No pudimos conectarnos con Cook Book. Revisá tu conexión y probá de nuevo." alReintentar={() => {}} /></Bloque>
+      <Bloque titulo="Error"><MensajeError mensaje="No pudimos conectarnos con La Mesada. Revisá tu conexión y probá de nuevo." alReintentar={() => {}} /></Bloque>
       <Bloque titulo="Vacío"><EstadoVacio titulo="No hay recetas con esos filtros" texto="Probá con más tiempo o con otra palabra." dibujos={["papa", "tomate"]}><Boton variante="outline">Quitar los filtros</Boton></EstadoVacio></Bloque>
     </div>
   );

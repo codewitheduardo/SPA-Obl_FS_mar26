@@ -1,8 +1,10 @@
-# 🍳 CookBook – Recipe Management SPA
+# 🍳 La Mesada – Recipe Management SPA
+
+> Formerly known as Cook Book.
 
 A modern **Single Page Application** developed with **React** for creating, organizing, discovering, and sharing recipes.
 
-Tell CookBook what you have at home and it sorts the published recipes by what you are missing. No account needed to browse and cook.
+Tell La Mesada what you have at home and it sorts the published recipes by what you are missing. No account needed to browse and cook.
 
 With an account, users can manage their own recipes, explore international dishes from **TheMealDB**, save favorites, interact through comments, and generate new recipe ideas using **artificial intelligence**.
 
@@ -12,7 +14,7 @@ This frontend was developed as part of an academic **Full Stack project** and co
 
 ## 📌 Description
 
-CookBook is a digital recipe management platform designed for two different user roles:
+La Mesada is a digital recipe management platform designed for two different user roles:
 
 - **Chef:** can create, edit, delete, and publish recipes and categories.
 - **Reader:** can explore recipes, leave comments, save external favorites, and generate recipe ideas with AI.
@@ -147,7 +149,7 @@ Before running the application, make sure you have installed:
 
 - Node.js
 - npm
-- The CookBook REST API running locally or deployed
+- The La Mesada REST API running locally or deployed
 - A Google OAuth Client ID if Google authentication will be enabled
 
 ---

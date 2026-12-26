@@ -19,7 +19,7 @@ export default class LimiteError extends Component {
     return (
       <div role="alert" className="px-orilla py-14">
         <h1 className="text-destacado">Esta pantalla no se pudo abrir</h1>
-        <p className="mb-5 mt-2 max-w-prose text-guia text-gris">Puede que Cook Book se haya actualizado mientras la tenías abierta. Recargá la página para seguir.</p>
+        <p className="mb-5 mt-2 max-w-prose text-guia text-gris">Puede que La Mesada se haya actualizado mientras la tenías abierta. Recargá la página para seguir.</p>
         <Boton type="button" onClick={() => window.location.reload()}>Recargar la página</Boton>
       </div>
     );

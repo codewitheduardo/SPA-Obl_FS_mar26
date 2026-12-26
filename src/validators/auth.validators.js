@@ -25,5 +25,5 @@ export const registroSchema = Joi.object({
     "string.min": "La contraseña necesita al menos 6 caracteres",
     "string.max": "La contraseña puede tener hasta 30 caracteres",
   }),
-  rol: Joi.string().valid("chef", "lector").required().messages({ "any.only": "Elegí para qué vas a usar Cook Book" }),
+  rol: Joi.string().valid("chef", "lector").required().messages({ "any.only": "Elegí para qué vas a usar La Mesada" }),
 });

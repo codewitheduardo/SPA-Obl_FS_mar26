@@ -34,7 +34,7 @@ api.interceptors.response.use(
   (error) => {
     if (!error.response) {
       return Promise.reject(
-        new Error("No pudimos conectarnos con Cook Book. Revisá tu conexión y probá de nuevo."),
+        new Error("No pudimos conectarnos con La Mesada. Revisá tu conexión y probá de nuevo."),
       );
     }
 
