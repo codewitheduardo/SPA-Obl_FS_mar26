@@ -1,64 +1,48 @@
-import { FolderHeart } from "lucide-react";
+import { joiResolver } from "@hookform/resolvers/joi";
+import { useForm } from "react-hook-form";
 import { Link, useLocation } from "react-router-dom";
-import FormularioRegistro from "../components/auth/FormularioRegistro.jsx";
+import Boton from "../components/Boton.jsx";
+import CampoClave from "../components/CampoClave.jsx";
+import CampoTexto from "../components/CampoTexto.jsx";
+import MensajeError from "../components/MensajeError.jsx";
+import BotonGoogle from "../components/ingreso/BotonGoogle.jsx";
+import PantallaIngreso from "../components/ingreso/PantallaIngreso.jsx";
+import { useIngreso } from "../hooks/useIngreso.js";
+import { registroSchema } from "../validators/auth.validators.js";
+
+const ROLES = [
+  ["lector", "Cocinar", "Comentar recetas, guardar favoritos y pedirle ideas a la IA."],
+  ["chef", "Cocinar y publicar", "Todo lo anterior, y además publicar tus propias recetas."],
+];
 
 export default function Registro() {
-  const ubicacion = useLocation();
+  const { state } = useLocation();
+  const { cargando, error, ingresar } = useIngreso();
+  const { register, handleSubmit, getValues, formState: { errors } } = useForm({ resolver: joiResolver(registroSchema), defaultValues: { nombre: "", email: "", password: "", rol: "lector" } });
 
   return (
-    <section className="relative mx-auto grid min-h-[calc(100vh-3rem)] max-w-5xl items-center gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,460px)]">
-      {/* Fondo decorativo */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-orange-100/50 blur-3xl" />
-        <div className="absolute -left-20 bottom-20 h-72 w-72 rounded-full bg-amber-100/40 blur-3xl" />
-      </div>
-
-      {/* Lado izquierdo */}
-      <div className="relative z-10 min-w-0 text-center lg:text-left">
-        <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-100 p-3 lg:justify-start">
-          <FolderHeart size={24} className="text-orange-700" />
-        </div>
-        <h1 className="text-4xl font-black leading-tight tracking-tight text-stone-900 sm:text-5xl">
-          Crea tu<br />recetario
-        </h1>
-        <p className="mt-4 text-base leading-7 text-stone-500 sm:text-lg">
-          Registro local con plan plus inicial y rol chef o lector.
-        </p>
-        <div className="mt-8 hidden space-y-3 lg:block">
-          {[
-            "Plan plus activado automáticamente",
-            "Elegí tu rol: Chef o Lector",
-            "Acceso a toda la comunidad",
-            "IA para generar ideas de recetas",
-          ].map((item) => (
-            <div key={item} className="flex items-center gap-3 text-sm text-stone-600">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-600">
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                  <path d="M2 5l2.5 2.5 3.5-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              {item}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Formulario */}
-      <div className="relative z-10 mx-auto w-full max-w-[460px]">
-        <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-card sm:p-8">
-          <div className="mb-6">
-            <h2 className="text-xl font-black text-stone-900">Crear cuenta</h2>
-            <p className="mt-1 text-sm text-stone-500">Completá los datos para registrarte</p>
+    <PantallaIngreso titulo="Crear una cuenta" texto="Es gratis. Para mirar y cocinar las recetas publicadas no hace falta.">
+      <form noValidate onSubmit={handleSubmit((datos) => ingresar("/auth/register", datos))} className="space-y-5">
+        <fieldset aria-describedby="nota-rol">
+          <legend className="mb-1.5 text-nota font-semibold">¿Para qué la vas a usar?</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {ROLES.map(([rol, nombre, detalle]) => (
+              <label key={rol} className="cursor-pointer rounded-control bg-white p-4 ring-2 ring-inset ring-tinta has-[:checked]:bg-azulejo has-[:checked]:ring-4 has-[:checked]:ring-azul has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-noche">
+                <span className="flex items-center gap-2 font-bold"><input type="radio" value={rol} className="h-5 w-5 accent-azul focus-visible:shadow-none focus-visible:outline-none" {...register("rol")} />{nombre}</span>
+                <span className="mt-1 block text-nota text-gris">{detalle}</span>
+              </label>
+            ))}
           </div>
-          <FormularioRegistro />
-          <p className="mt-5 text-center text-sm text-stone-500">
-            ¿Ya tenés cuenta?{" "}
-            <Link className="font-semibold text-orange-600 transition hover:text-orange-700" to="/login" state={ubicacion.state}>
-              Iniciá sesion
-            </Link>
-          </p>
-        </div>
-      </div>
-    </section>
+          <p id="nota-rol" className="mt-1.5 text-nota text-gris">Por ahora no se puede cambiar después.</p>
+        </fieldset>
+        <CampoTexto label="Nombre" autoComplete="name" ayuda="Es el que se ve en tus recetas y comentarios." error={errors.nombre?.message} {...register("nombre")} />
+        <CampoTexto label="Correo" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
+        <CampoClave label="Contraseña" autoComplete="new-password" ayuda="Al menos 6 caracteres." error={errors.password?.message} {...register("password")} />
+        <MensajeError mensaje={error} />
+        <Boton type="submit" cargando={cargando} className="w-full">{cargando ? "Creando la cuenta..." : "Crear la cuenta"}</Boton>
+      </form>
+      <BotonGoogle deshabilitado={cargando} alIngresar={(idToken) => ingresar("/auth/google", { idToken, rol: getValues("rol") })} />
+      <p className="mt-6">¿Ya tenés cuenta? <Link to="/login" state={state} className="enlace">Ingresar</Link></p>
+    </PantallaIngreso>
   );
 }
