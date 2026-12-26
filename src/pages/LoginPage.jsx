@@ -1,8 +1,10 @@
 import { ChefHat } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import FormularioLogin from "../components/auth/FormularioLogin.jsx";
 
 export default function Login() {
+  const ubicacion = useLocation();
+
   return (
     <section className="relative mx-auto grid min-h-[95vh] max-w-5xl items-center gap-10 py-8 lg:grid-cols-[1fr_420px]">
       {/* Fondo decorativo */}
@@ -51,7 +53,7 @@ export default function Login() {
           <FormularioLogin />
           <p className="mt-5 text-center text-sm text-stone-500">
             ¿No tenés cuenta?{" "}
-            <Link className="font-semibold text-orange-600 transition hover:text-orange-700" to="/registro">
+            <Link className="font-semibold text-orange-600 transition hover:text-orange-700" to="/registro" state={ubicacion.state}>
               Registrate gratis
             </Link>
           </p>

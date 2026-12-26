@@ -1,19 +1,31 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
+const ESPERA_MAXIMA = 3000;
+
+// Al cambiar de pantalla arranca desde arriba y lleva el foco al título, o a la sección pedida (#comentarios).
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
+  const primeraVez = useRef(true);
 
   useEffect(() => {
-    if (hash) {
-      const espera = setTimeout(() => {
-        document.querySelector(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 120);
+    const esEntrada = primeraVez.current;
+    primeraVez.current = false;
+    if (!hash) window.scrollTo(0, 0);
+    if (esEntrada && !hash) return;
 
-      return () => clearTimeout(espera);
-    }
-
-    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    // La pantalla puede tardar en llegar: se prueba hasta encontrarla.
+    const limite = Date.now() + ESPERA_MAXIMA;
+    const buscar = () => {
+      const destino = hash ? document.getElementById(hash.slice(1)) : document.querySelector("main h1");
+      if (destino) {
+        clearInterval(reintento);
+        if (hash) destino.scrollIntoView({ block: "start" });
+        else destino.focus({ preventScroll: true });
+      } else if (Date.now() > limite) clearInterval(reintento);
+    };
+    const reintento = setInterval(buscar, 100);
+    return () => clearInterval(reintento);
   }, [pathname, hash]);
 
   return null;

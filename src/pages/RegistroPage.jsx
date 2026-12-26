@@ -1,8 +1,10 @@
 import { FolderHeart } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import FormularioRegistro from "../components/auth/FormularioRegistro.jsx";
 
 export default function Registro() {
+  const ubicacion = useLocation();
+
   return (
     <section className="relative mx-auto grid min-h-[calc(100vh-3rem)] max-w-5xl items-center gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,460px)]">
       {/* Fondo decorativo */}
@@ -51,7 +53,7 @@ export default function Registro() {
           <FormularioRegistro />
           <p className="mt-5 text-center text-sm text-stone-500">
             ¿Ya tenés cuenta?{" "}
-            <Link className="font-semibold text-orange-600 transition hover:text-orange-700" to="/login">
+            <Link className="font-semibold text-orange-600 transition hover:text-orange-700" to="/login" state={ubicacion.state}>
               Iniciá sesion
             </Link>
           </p>

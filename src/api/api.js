@@ -36,7 +36,7 @@ api.interceptors.response.use(
       convertirMensaje(datosError?.message || datosError?.error || datosError?.errors || datosError?.details) ||
       "No se pudo completar la acción. Probá de nuevo.";
 
-    return Promise.reject(new Error(mensaje));
+    return Promise.reject(Object.assign(new Error(mensaje), { estado: error.response.status }));
   },
 );
 

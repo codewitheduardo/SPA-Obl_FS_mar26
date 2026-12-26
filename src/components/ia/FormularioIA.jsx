@@ -1,6 +1,7 @@
 import { joiResolver } from "@hookform/resolvers/joi";
 import { Clock, Flame, Leaf, Sparkles, Utensils, Users } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { useLocation } from "react-router-dom";
 import AreaTexto from "../AreaTexto.jsx";
 import Boton from "../Boton.jsx";
 import CampoTexto from "../CampoTexto.jsx";
@@ -27,6 +28,7 @@ const CHIPS_INGREDIENTES = [
 ];
 
 export default function FormularioIA({ onGenerar, cargando }) {
+  const ubicacion = useLocation(); // la portada manda lo que hay en la mesada
   const {
     register,
     handleSubmit,
@@ -41,7 +43,7 @@ export default function FormularioIA({ onGenerar, cargando }) {
       porciones: 2,
       tipoComida: "",
       preferencias: "",
-      ingredientes: "",
+      ingredientes: ubicacion.state?.ingredientes ?? "",
     },
   });
 

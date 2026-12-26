@@ -2,10 +2,9 @@ import { joiResolver } from "@hookform/resolvers/joi";
 import { UserPlus } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
 import api from "../../api/api.js";
 import { guardarErrorAuth, guardarSesion, iniciarCargaAuth } from "../../features/authSlice.js";
+import { useVolver } from "../../hooks/useVolver.js";
 import Boton from "../Boton.jsx";
 import CampoTexto from "../CampoTexto.jsx";
 import Selector from "../Selector.jsx";
@@ -14,7 +13,7 @@ import { registroSchema } from "../../validators/auth.validators.js";
 
 export default function FormularioRegistro() {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+  const volver = useVolver();
   const { cargando, error } = useSelector((state) => state.auth);
   const { register, handleSubmit, watch, formState: { errors, isValid } } = useForm({ resolver: joiResolver(registroSchema), mode: "onChange", defaultValues: { rol: "lector" } });
   const password = watch("password");
@@ -25,8 +24,7 @@ export default function FormularioRegistro() {
       dispatch(iniciarCargaAuth());
       const respuesta = await api.post("/auth/register", { nombre, email, password, rol });
       dispatch(guardarSesion(respuesta.data.data));
-      toast.success("Registro exitoso");
-      navigate("/dashboard");
+      volver();
     } catch (error) {
       dispatch(guardarErrorAuth(error.message));
     }

@@ -1,16 +1,11 @@
 import { useSelector } from "react-redux";
-import { Navigate, Outlet } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 
-// Componente arrow que actua como layout/proteccion de rutas
-const ProtectedRoute = () => {
-    const isAuth = useSelector((state) => state.auth.autenticado && state.auth.token);
+// Sin sesión, manda a ingresar y recuerda adónde iba la persona para llevarla después.
+export default function ProtectedRoute() {
+  const autenticado = useSelector((state) => state.auth.autenticado && state.auth.token);
+  const ubicacion = useLocation();
 
-    // Si no esta autenticado -> redirige a login
-    if (!isAuth) return <Navigate to="/" replace />;
-
-    // Si esta autenticado -> renderiza rutas hijas
-    return <Outlet />;
-};
-
-export default ProtectedRoute;
-
+  if (!autenticado) return <Navigate to="/login" replace state={{ desde: ubicacion }} />;
+  return <Outlet />;
+}
