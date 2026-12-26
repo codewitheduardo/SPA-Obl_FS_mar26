@@ -78,3 +78,18 @@ export function prepararRecetaGuardada(respuesta, datosFormulario = {}, recetaAn
     estado: datosFormulario.estado || recetaGuardada.estado || recetaAnterior.estado || "publicada",
   };
 }
+
+const plano = (texto) => String(texto ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+export function filtrarRecetas(recetas, { buscar = "", tiempo = "", categoria = "" } = {}) {
+  const palabras = plano(buscar).split(/\s+/).filter(Boolean);
+
+  return recetas.filter((receta) => {
+    const texto = plano([receta.titulo, receta.categoriaId?.nombre, ...[receta.ingredientes ?? []].flat()].join(" "));
+    return (
+      palabras.every((palabra) => texto.includes(palabra)) &&
+      (!Number(tiempo) || Number(receta.tiempoPreparacion) <= Number(tiempo)) &&
+      (!categoria || receta.categoriaId?.nombre === categoria)
+    );
+  });
+}

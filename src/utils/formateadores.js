@@ -17,3 +17,7 @@ export function obtenerEstilosDificultad(dificultad = "") {
   return estilos[dificultad] || "bg-stone-100 text-stone-700";
 }
 
+
+export const porciones = (cantidad) => `${cantidad} ${Number(cantidad) === 1 ? "porción" : "porciones"}`;
+
+export const nombreDificultad = (dificultad) => ({ facil: "fácil", media: "media", dificil: "difícil" })[dificultad] ?? "";
