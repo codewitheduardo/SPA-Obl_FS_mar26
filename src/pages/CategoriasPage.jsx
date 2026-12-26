@@ -1,172 +1,99 @@
-import { AlertTriangle, BookOpen, Lock, Plus, Search, Tags, Trash2 } from "lucide-react";
+import { joiResolver } from "@hookform/resolvers/joi";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import FormularioCategoria from "../components/categorias/FormularioCategoria.jsx";
-import TarjetaCategoria from "../components/categorias/TarjetaCategoria.jsx";
-import Boton from "../components/Boton.jsx";
-import EncabezadoPagina from "../components/EncabezadoPagina.jsx";
-import EstadoVacio from "../components/EstadoVacio.jsx";
-import Modal from "../components/Modal.jsx";
 import api from "../api/api.js";
-import { actualizarCategoria, agregarCategoria, quitarCategoria } from "../features/categoriasSlice.js";
+import AreaTexto from "../components/AreaTexto.jsx";
+import Boton from "../components/Boton.jsx";
+import CampoTexto from "../components/CampoTexto.jsx";
+import Confirmar from "../components/Confirmar.jsx";
+import Dialogo from "../components/Dialogo.jsx";
+import EstadoVacio from "../components/EstadoVacio.jsx";
+import MensajeError from "../components/MensajeError.jsx";
+import Pagina from "../components/Pagina.jsx";
+import { guardarCategoria, quitarCategoria } from "../features/categoriasSlice.js";
+import { useCategorias } from "../hooks/listas.js";
+import { obtenerId } from "../utils/recetas.js";
+import { categoriaSchema } from "../validators/categorias.validators.js";
 
-const extraerCategoriaRespuesta = (respuesta) => {
-  const cuerpoRespuesta = respuesta.data?.data || respuesta.data;
-  return cuerpoRespuesta?.categoria || cuerpoRespuesta;
-};
-
-export default function Categorias() {
+function Formulario({ categoria, alCerrar }) {
   const dispatch = useDispatch();
-  const categorias = useSelector((state) => state.categorias.items);
-  const usuario = useSelector((state) => state.auth.usuario);
-  const [modal, setModal] = useState(null);
-  const [busqueda, setBusqueda] = useState("");
-  const [categoriaAEliminar, setCategoriaAEliminar] = useState(null);
-  const esChef = usuario?.rol === "chef";
-
-  const categoriasFiltradas = categorias.filter((categoria) =>
-    categoria.nombre?.toLowerCase().includes(busqueda.toLowerCase()) ||
-    categoria.descripcion?.toLowerCase().includes(busqueda.toLowerCase()),
-  );
+  const [error, setError] = useState(null);
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
+    resolver: joiResolver(categoriaSchema),
+    defaultValues: { nombre: categoria?.nombre ?? "", descripcion: categoria?.descripcion ?? "" },
+  });
 
   const guardar = async (datos) => {
+    setError(null);
     try {
-      if (modal?.categoria) {
-        const respuesta = await api.put(`/categorias/${modal.categoria.id || modal.categoria._id}`, datos);
-        dispatch(actualizarCategoria(extraerCategoriaRespuesta(respuesta)));
-        toast.success("Categoria actualizada");
-      } else {
-        const respuesta = await api.post("/categorias", datos);
-        dispatch(agregarCategoria(extraerCategoriaRespuesta(respuesta)));
-        toast.success("Categoria creada");
-      }
-      setModal(null);
-    } catch (error) {
-      toast.error(error.message || "No se pudo guardar la categoria");
-    }
-  };
-
-  const confirmarEliminacion = async () => {
-    if (!categoriaAEliminar) return;
-    try {
-      const id = categoriaAEliminar.id || categoriaAEliminar._id;
-      await api.delete(`/categorias/${id}`);
-      dispatch(quitarCategoria(id));
-      toast.success("Categoria eliminada");
-      setCategoriaAEliminar(null);
-    } catch (error) {
-      toast.error(error.message || "No se pudo eliminar la categoria");
+      const { data } = categoria ? await api.put(`/categorias/${obtenerId(categoria)}`, datos) : await api.post("/categorias", datos);
+      dispatch(guardarCategoria(data.data));
+      toast.success(categoria ? "Categoría guardada" : "Categoría creada");
+      alCerrar();
+    } catch (errorApi) {
+      setError(errorApi.message);
     }
   };
 
   return (
-    <div>
-      <EncabezadoPagina
-        titulo="Categorias"
-        descripcion="Organizá las recetas por tipo de comida. Los chefs pueden crear y mantener este catálogo."
-        accion={esChef && (
-          <Boton onClick={() => setModal({ tipo: "crear" })}>
-            <Plus size={16} /> Nueva categoria
-          </Boton>
-        )}
-      />
-
-      {/* Stats */}
-      <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <article className="rounded-2xl border border-stone-200 bg-white p-4 shadow-card">
-          <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-orange-500">
-            <Tags size={18} />
-          </div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">Total</p>
-          <p className="mt-1 text-2xl font-black text-stone-900">{categorias.length}</p>
-          <p className="mt-0.5 text-xs text-stone-400">categorias cargadas</p>
-        </article>
-        <article className="rounded-2xl border border-stone-200 bg-white p-4 shadow-card">
-          <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-500">
-            <BookOpen size={18} />
-          </div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">Filtradas</p>
-          <p className="mt-1 text-2xl font-black text-stone-900">{categoriasFiltradas.length}</p>
-          <p className="mt-0.5 text-xs text-stone-400">segun tu busqueda</p>
-        </article>
-        <article className="rounded-2xl border border-stone-200 bg-white p-4 shadow-card">
-          <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-500">
-            <Lock size={18} />
-          </div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">Permisos</p>
-          <p className="mt-1 text-lg font-black text-stone-900">{esChef ? "Gestion" : "Consulta"}</p>
-          <p className="mt-0.5 text-xs text-stone-400">{esChef ? "crear, editar y eliminar" : "lectura del catalogo"}</p>
-        </article>
-      </div>
-
-      {/* Buscador */}
-      <section className="mb-6 rounded-2xl border border-stone-200 bg-white p-4 shadow-card">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h3 className="font-bold text-stone-900">Catálogo de categorias</h3>
-            <p className="mt-0.5 text-sm text-stone-500">
-              {esChef ? "Podés crear, editar y eliminar categorias." : "Las categorias son visibles para todos; tu rol no permite administrarlas."}
-            </p>
-          </div>
-          <div className="flex w-full items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 focus-within:border-orange-300 focus-within:ring-2 focus-within:ring-orange-100 lg:max-w-sm">
-            <Search size={16} className="shrink-0 text-stone-400" />
-            <input
-              className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-stone-400"
-              placeholder="Buscar categoria..."
-              value={busqueda}
-              onChange={(evento) => setBusqueda(evento.target.value)}
-            />
-          </div>
+    <Dialogo titulo={categoria ? "Editar la categoría" : "Crear una categoría"} alCerrar={alCerrar}>
+      <form noValidate onSubmit={handleSubmit(guardar)} className="mt-4 space-y-5">
+        <CampoTexto label="Nombre" error={errors.nombre?.message} {...register("nombre")} />
+        <AreaTexto label="Descripción (opcional)" rows={2} error={errors.descripcion?.message} {...register("descripcion")} />
+        <MensajeError mensaje={error} />
+        <div className="flex flex-wrap gap-3">
+          <Boton type="submit" cargando={isSubmitting}>{categoria ? "Guardar los cambios" : "Crear la categoría"}</Boton>
+          <Boton type="button" variante="outline" onClick={alCerrar}>Cancelar</Boton>
         </div>
-      </section>
+      </form>
+    </Dialogo>
+  );
+}
 
-      {!esChef && (
-        <p className="mb-5 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-700">
-          Tu rol actual permite consultar categorias, pero no administrarlas.
-        </p>
-      )}
+export default function Categorias() {
+  const dispatch = useDispatch();
+  const esChef = useSelector((state) => state.auth.usuario?.rol === "chef");
+  const { items, cargando, error, listo, recargar } = useCategorias();
+  const [abierto, setAbierto] = useState(null); // { accion: "editar" | "borrar", categoria }
 
-      {categorias.length === 0 && (
-        <EstadoVacio titulo="Sin categorias" texto="Cuando la API devuelva categorias, se van a listar aca." />
-      )}
-      {categorias.length > 0 && categoriasFiltradas.length === 0 && (
-        <EstadoVacio titulo="Sin resultados" texto="No hay categorias que coincidan con la busqueda." />
-      )}
+  const borrar = async () => {
+    const id = obtenerId(abierto.categoria);
+    try {
+      await api.delete(`/categorias/${id}`);
+    } catch (errorApi) {
+      throw errorApi.estado === 409 ? new Error("Todavía hay recetas en esta categoría. Vas a poder borrarla cuando no quede ninguna.") : errorApi;
+    }
+    dispatch(quitarCategoria(id));
+    setAbierto(null);
+    toast.success("Categoría borrada");
+  };
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {categoriasFiltradas.map((categoria) => (
-          <TarjetaCategoria
-            key={categoria._id || categoria.id}
-            categoria={categoria}
-            editable={esChef}
-            onEditar={(cat) => setModal({ tipo: "editar", categoria: cat })}
-            onEliminar={(cat) => setCategoriaAEliminar(cat)}
-          />
+  return (
+    <Pagina titulo="Categorías" texto={esChef ? "Las usan todas las recetas. Si cambiás una, cambia para todos." : "Elegí una para ver sus recetas."} accion={esChef && listo && <Boton type="button" onClick={() => setAbierto({ accion: "editar" })}>Crear una categoría</Boton>}>
+      {cargando && <p role="status" className="mt-8 text-guia text-gris">Buscando las categorías...</p>}
+      {error && <div className="mt-8"><MensajeError mensaje={error} alReintentar={recargar} /></div>}
+      {listo && items.length === 0 && <EstadoVacio titulo="Todavía no hay categorías" texto={esChef ? "Creá la primera: cada receta necesita una." : "Cuando se cree la primera, va a aparecer acá."} />}
+      <ul className="mt-6 max-w-3xl divide-y-2 divide-azulejo">
+        {items.map((categoria) => (
+          <li key={obtenerId(categoria)} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
+            <div className="min-w-0 flex-1 basis-64">
+              <h2 className="text-pieza [overflow-wrap:anywhere]"><Link to={`/recetas?categoria=${encodeURIComponent(categoria.nombre)}`} className="decoration-2 underline-offset-4 hover:underline">{categoria.nombre}</Link></h2>
+              {categoria.descripcion && <p className="mt-1 text-gris [overflow-wrap:anywhere]">{categoria.descripcion}</p>}
+            </div>
+            {esChef && (
+              <div className="flex gap-5">
+                <button type="button" onClick={() => setAbierto({ accion: "editar", categoria })} className="enlace min-h-[2.75rem]">Editar<span className="sr-only"> {categoria.nombre}</span></button>
+                <button type="button" onClick={() => setAbierto({ accion: "borrar", categoria })} className="enlace min-h-[2.75rem]">Borrar<span className="sr-only"> {categoria.nombre}</span></button>
+              </div>
+            )}
+          </li>
         ))}
-      </div>
-
-      <Modal abierto={Boolean(modal)} titulo={modal?.categoria ? "Editar categoria" : "Nueva categoria"} alCerrar={() => setModal(null)}>
-        <FormularioCategoria categoriaInicial={modal?.categoria} onSubmit={guardar} />
-      </Modal>
-
-      <Modal abierto={Boolean(categoriaAEliminar)} titulo="Eliminar categoria" alCerrar={() => setCategoriaAEliminar(null)} tamano="compacto">
-        <div className="p-2 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-500">
-            <AlertTriangle size={24} />
-          </div>
-          <h3 className="text-xl font-black text-stone-900">Confirmar eliminacion</h3>
-          <p className="mt-2 text-sm leading-6 text-stone-500">
-            Vas a eliminar <span className="font-bold text-stone-800">{categoriaAEliminar?.nombre}</span>. Esta accion no se puede deshacer.
-          </p>
-          <div className="mt-6 grid gap-2 sm:grid-cols-2">
-            <Boton variante="outline" type="button" onClick={() => setCategoriaAEliminar(null)}>Cancelar</Boton>
-            <Boton variante="peligro" type="button" onClick={confirmarEliminacion}>
-              <Trash2 size={15} /> Eliminar
-            </Boton>
-          </div>
-        </div>
-      </Modal>
-    </div>
+      </ul>
+      {abierto?.accion === "editar" && <Formulario categoria={abierto.categoria} alCerrar={() => setAbierto(null)} />}
+      {abierto?.accion === "borrar" && <Confirmar titulo={`¿Borrar «${abierto.categoria.nombre}»?`} texto="Solo se puede borrar si ninguna receta la usa. No se puede deshacer." accion="Borrar la categoría" enCurso="Borrando..." alConfirmar={borrar} alCerrar={() => setAbierto(null)} />}
+    </Pagina>
   );
 }
