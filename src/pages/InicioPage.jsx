@@ -1,109 +1,75 @@
-import { ChefHat, Sparkles, BookOpen, Clock, Users } from "lucide-react";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import Boton from "../components/Boton.jsx";
+import EstadoVacio from "../components/EstadoVacio.jsx";
+import MensajeError from "../components/MensajeError.jsx";
+import Mesada from "../components/mesada/Mesada.jsx";
+import FilaReceta from "../components/recetas/FilaReceta.jsx";
+import { useRecetas } from "../hooks/useRecetas.js";
+import { useTitulo } from "../hooks/useTitulo.js";
+import { nombreDeClave, ordenarPorMesada } from "../utils/despensa.js";
+import { obtenerIdReceta } from "../utils/recetas.js";
+
+const CUANTAS = 4;
+
+const resumen = ({ claves, sirven }) => {
+  if (claves.length === 0) return "Empezá por lo que tengas más a mano";
+  if (sirven.length === 0) return "Todavía no hay recetas con eso";
+  const listas = sirven.filter(({ faltan }) => faltan.length === 0).length;
+  if (listas === 0) return sirven[0].faltan.length === 1 ? "Estás a un ingrediente de cocinar" : "Esto es lo más cerca que estás";
+  return `Con eso ya podés hacer ${listas} ${listas === 1 ? "receta" : "recetas"}`;
+};
+
+const Esqueleto = () => (
+  <div>
+    <p role="status" className="text-destacado">Buscando recetas...</p>
+    <div aria-hidden="true">
+      <div className="mt-5 aspect-[2] rounded-foto bg-azulejo" />
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="mt-6 grid grid-cols-[6.5rem_1fr] items-center gap-4 sm:grid-cols-[8.25rem_1fr]">
+          <div className="aspect-[1.25] rounded-control bg-azulejo" />
+          <div className="h-5 w-3/5 rounded-full bg-azulejo" />
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 export default function Inicio() {
+  useTitulo("");
+  const { claves, propia } = useSelector((state) => state.mesada);
+  const { recetas, cargando, error, listo, recargar } = useRecetas();
+  const sirven = ordenarPorMesada(recetas, claves).filter(({ usa }) => usa > 0);
+  const [primera, ...otras] = sirven.slice(0, CUANTAS);
+
   return (
-    <section className="relative mx-auto flex min-h-[95vh] max-w-6xl flex-col items-center justify-center gap-10 py-12 text-center lg:flex-row lg:text-left">
-      {/* Fondo decorativo */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
-        <div className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-amber-100/50 blur-3xl" />
-      </div>
-
-      {/* Texto */}
-      <div className="relative z-10 flex-1">
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-sm font-semibold text-orange-700">
-          <Sparkles size={14} />
-          Cook Book — Obligatorio Fullstack
-        </div>
-        <h1 className="text-5xl font-black leading-[1.08] tracking-tight text-stone-950 sm:text-6xl md:text-7xl lg:text-[5rem]">
-          Tu recetario<br />
-          <span className="text-orange-500">digital</span>
-        </h1>
-        <p className="mt-6 max-w-xl text-lg leading-8 text-stone-600 lg:mx-0">
-          Gestioná tus recetas, explorá TheMealDB, guardá favoritos, comentá y
-          creá ideas con IA — todo conectado en una misma plataforma.
+    <div className="grid flex-1 grid-cols-1 max-lg:content-start lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
+      <section aria-labelledby="titulo-inicio" className="flex flex-col bg-azul px-orilla pb-5 pt-5 text-white lg:pb-8 lg:pt-[3.5vw]">
+        <h1 id="titulo-inicio" tabIndex={-1} className="text-portada">¿Qué tenés en casa?</h1>
+        <p className="mt-2 max-w-[36ch] text-cuerpo text-niebla lg:mt-3 lg:text-guia">
+          {propia ? "Poné tus ingredientes en la mesada y mirá qué podés cocinar." : "Pusimos lo más común. Sacá lo que no tengas, sumá lo demás y mirá qué podés cocinar."}
         </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-start">
-          <Link to="/login">
-            <Boton className="w-full gap-2 px-7 py-3 text-base sm:w-auto">
-              <ChefHat size={18} />
-              Entrar a la app
-            </Boton>
-          </Link>
-          <Link to="/registro">
-            <Boton variante="outline" className="w-full px-7 py-3 text-base sm:w-auto">
-              Crear cuenta gratis
-            </Boton>
-          </Link>
-        </div>
+        <Mesada />
+      </section>
 
-        {/* Stats */}
-        <div className="mt-10 flex flex-wrap justify-center gap-6 lg:justify-start">
-          {[
-            { icon: BookOpen, label: "Recetas de comunidad", value: "Ilimitadas" },
-            { icon: ChefHat, label: "Roles disponibles", value: "Chef & Lector" },
-            { icon: Sparkles, label: "IA integrada", value: "Incluida" },
-          ].map(({ icon: Icon, label, value }) => (
-            <div key={label} className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-                <Icon size={18} />
-              </span>
-              <div className="text-left">
-                <p className="text-xs text-stone-500">{label}</p>
-                <p className="text-sm font-bold text-stone-900">{value}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Imagen */}
-      <div className="relative z-10 w-full max-w-md shrink-0 lg:max-w-[480px]">
-        <div className="relative overflow-hidden rounded-3xl shadow-[0_32px_80px_-12px_rgba(0,0,0,0.24),0_8px_24px_-4px_rgba(0,0,0,0.12)]">
-          <img
-            className="h-72 w-full object-cover sm:h-96 lg:h-[540px]"
-            src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80"
-            alt="Mesa con ingredientes frescos"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-stone-950/20 to-transparent" />
-
-          {/* Badge superior */}
-          <div className="absolute left-4 top-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/90 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
-              <Sparkles size={11} />
-              Receta destacada
-            </span>
-          </div>
-
-          {/* Card inferior */}
-          <div className="absolute bottom-4 left-4 right-4">
-            <div className="rounded-2xl border border-white/10 bg-stone-950/50 p-4 backdrop-blur-md">
-              <p className="text-base font-black leading-tight text-white">
-                Farfalle al pesto con tomates cherry
-              </p>
-              <p className="mt-1 text-xs leading-5 text-white/60">
-                Moñitos con pesto de albahaca, tomates cherry frescos y hojas verdes.
-              </p>
-              <div className="mt-3 flex items-center gap-4">
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold text-white/70">
-                  <Clock size={12} className="text-orange-400" />
-                  15 min
-                </span>
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold text-white/70">
-                  <Users size={12} className="text-orange-400" />
-                  2 porciones
-                </span>
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold text-white/70">
-                  <ChefHat size={12} className="text-orange-400" />
-                  Fácil
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <section aria-label="Qué podés cocinar" className="px-orilla pb-10 pt-6 lg:pl-[3vw] lg:pt-[3.5vw]">
+        {cargando && <Esqueleto />}
+        {error && <MensajeError mensaje={error} alReintentar={recargar} />}
+        {listo && recetas.length === 0 && (
+          <EstadoVacio titulo="Todavía no hay recetas publicadas" texto="Cuando alguien publique la primera, va a aparecer acá." />
+        )}
+        {recetas.length > 0 && (
+          <>
+            <h2 role="status" className="mb-5 text-balance text-seccion">{resumen({ claves, sirven })}</h2>
+            {primera && <FilaReceta key={obtenerIdReceta(primera.receta)} comparada={primera} principal />}
+            {otras.map((comparada) => <FilaReceta key={obtenerIdReceta(comparada.receta)} comparada={comparada} />)}
+            <p className="mt-4"><Link to="/recetas" className="enlace inline-flex min-h-[2.75rem] items-center">Ver todas las recetas</Link></p>
+            {claves.length > 0 && <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-foto bg-azulejo px-5 py-4">
+              <p className="flex-1 basis-56">¿Nada te cierra? La IA puede inventar una receta con lo que pusiste en la mesada.</p>
+              <Link to="/ia" state={{ ingredientes: claves.map((clave) => nombreDeClave(clave).toLowerCase()).join(", ") }} className="enlace inline-flex min-h-[2.75rem] items-center">Pedir una idea</Link>
+            </div>}
+          </>
+        )}
+      </section>
+    </div>
   );
 }
