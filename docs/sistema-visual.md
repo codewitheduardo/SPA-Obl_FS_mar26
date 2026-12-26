@@ -35,12 +35,16 @@ Ningún estado depende solo del color: "Falta" y "Lo tenés" siempre están escr
 | `Dibujo` | Ingrediente del archivo `public/ingredientes.svg` | el frasco cubre a los que no tienen dibujo |
 | `FotoReceta` | Foto, o los ingredientes si no hay foto o no abre | |
 | `FilaReceta`, `PiezaReceta` | Receta en la portada y en el listado | |
+| `Pagina` | Título, texto y acción de las pantallas con cuenta | |
+| `Dialogo`, `Confirmar` | Ventanas. `Confirmar` pregunta antes de borrar | trabajando, error |
+| `ElegirFoto` | Elegir y achicar una foto antes de subirla | preparando, error |
+| `Barras` | Gráfico de una sola serie, con el valor escrito y una lista para lector de pantalla | |
 | `ModoCocina` | Un paso por pantalla, con temporizadores | |
 
 ## Reglas
 
 - **Movimiento:** solo muestra adónde fue un ingrediente. Con "reducir movimiento" no hay animación.
-- **Teclado:** al cambiar de pantalla, el foco va al título. Al mover un ingrediente, el foco lo sigue.
+- **Teclado:** al cambiar de pantalla, el foco va al título. Al mover un ingrediente, el foco lo sigue. Al cerrar una ventana, vuelve adonde estaba.
 - **Textos:** de vos, sin signos de exclamación ni detalles técnicos. El botón dice lo que hace y el aviso repite el mismo verbo.
 - **Ingredientes:** sal, aceite, agua y condimentos se dan por contados. Lo que no se reconoce cuenta como faltante, para que "Tenés todo" siempre sea verdad.
 

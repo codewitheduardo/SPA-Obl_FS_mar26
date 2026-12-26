@@ -2,7 +2,9 @@
 
 A modern **Single Page Application** developed with **React** for creating, organizing, discovering, and sharing recipes.
 
-CookBook allows users to manage their own recipes, explore international dishes from **TheMealDB**, save favorites, interact through comments, and generate new recipe ideas using **artificial intelligence**.
+Tell CookBook what you have at home and it sorts the published recipes by what you are missing. No account needed to browse and cook.
+
+With an account, users can manage their own recipes, explore international dishes from **TheMealDB**, save favorites, interact through comments, and generate new recipe ideas using **artificial intelligence**.
 
 This frontend was developed as part of an academic **Full Stack project** and communicates with a separate REST API.
 
@@ -31,36 +33,37 @@ The application includes protected routes, centralized state management, reusabl
 - Role-based permissions for chefs and readers
 - User profile and profile image management
 
+### 🥔 What Can I Cook?
+
+- Put the ingredients you have on the counter and see what you can cook
+- Every recipe says what you are missing, and the shopping list can be copied
+- Cooking mode: one step per screen, with the screen kept on and a timer for each wait
+
 ### 📖 Recipe Management
 
 - Create, edit, and delete recipes
-- Upload recipe images
-- Save recipes as drafts
-- Publish recipes
-- View complete recipe details
-- Organize ingredients and preparation steps
-- Filter recipes by category and difficulty
-- Manage personal recipes from the dashboard
+- Paste a whole ingredient list at once
+- Unsaved changes are recovered if the page is closed or reloaded
+- Upload recipe images, resized in the browser before uploading
+- Save recipes as drafts and publish them when ready
+- Search recipes and filter them by time and category
 
 ### 🏷️ Category Management
 
 - Create, edit, and delete categories
-- Search categories by name or description
 - Role-based category administration
 
 ### 💬 Community Interaction
 
-- Explore recipes published by other users
-- View recipe authors
-- Add comments to recipes
-- Review recent comments from the dashboard
+- Explore recipes published by other users without an account
+- Add, edit, and delete comments and ratings
+- Review recent comments on your own recipes
 
 ### ❤️ External Recipes and Favorites
 
 - Integration with **TheMealDB**
-- Search recipes by name or ingredient
-- Load random recipes
-- Filter results by category
+- Search recipes by name or ingredient, in Spanish
+- Open a random recipe
 - View ingredients and preparation instructions
 - Save external recipes as favorites
 - Manage saved favorites
@@ -70,30 +73,22 @@ The application includes protected routes, centralized state management, reusabl
 - Generate recipes from available ingredients
 - Select meal type, difficulty, portions, and maximum preparation time
 - Add dietary preferences or restrictions
-- Regenerate recipe suggestions
 - Convert AI-generated recipes into editable drafts
 - Permission-based saving for Chef users
 - Error and timeout handling
 
-### 📊 Dashboard
+### 📊 My Kitchen
 
-- Personal recipe statistics
-- Category, favorite, and comment metrics
-- Recipe distribution charts
-- Seven-day activity chart
-- Recently created recipes
-- Recent comments
-- Plan usage information
-- Plan management interface
+- Drafts waiting to be finished
+- Latest comments on your recipes
+- Charts: best rated recipes and recipes by category
 
 ### 📱 User Interface
 
-- Responsive design for desktop, tablet, and mobile
-- Reusable UI components
-- Modal forms
-- Loading and empty states
-- Toast notifications
-- Responsive sidebar and top navigation
+- Layouts designed separately for desktop and mobile
+- Full keyboard support, checked against WCAG 2.2 AA
+- Each screen loads its own JavaScript
+- Loading, empty, and error states that say what to do next
 - Custom 404 page
 
 ---
@@ -120,8 +115,6 @@ The application includes protected routes, centralized state management, reusabl
 ### Interface and Visualization
 
 - Chart.js
-- React Chart.js 2
-- Lucide React
 - React Toastify
 
 ### Integrations
@@ -179,7 +172,7 @@ npm install
 Create a `.env` file in the root directory:
 
 ```env
-VITE_API_URL=http://localhost:<API_PORT>/api
+VITE_API_URL=http://localhost:<API_PORT>/v1
 VITE_GOOGLE_CLIENT_ID=your_google_client_id
 ```
 
@@ -223,6 +216,12 @@ Run ESLint:
 npm run lint
 ```
 
+Run the unit tests:
+
+```bash
+npm test
+```
+
 ---
 
 ## 📁 Project Structure
@@ -230,19 +229,22 @@ npm run lint
 ```text
 SPA-Obl_FS_mar26/
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── ingredientes.svg
 ├── src/
 │   ├── api/
 │   ├── components/
-│   │   ├── auth/
-│   │   ├── categorias/
-│   │   ├── dashboard/
-│   │   ├── favoritos/
+│   │   ├── cocina/
+│   │   ├── cuenta/
 │   │   ├── ia/
-│   │   ├── perfil/
-│   │   ├── recetas/
-│   │   └── recetasExternas/
+│   │   ├── ingreso/
+│   │   ├── mesada/
+│   │   ├── mi-cocina/
+│   │   ├── mis-recetas/
+│   │   ├── mundo/
+│   │   └── recetas/
 │   ├── features/
+│   ├── hooks/
 │   ├── pages/
 │   ├── store/
 │   ├── utils/
@@ -250,6 +252,9 @@ SPA-Obl_FS_mar26/
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── style.css
+├── docs/
+│   └── sistema-visual.md
+├── test/
 ├── package.json
 ├── tailwind.config.js
 ├── postcss.config.js
@@ -268,6 +273,7 @@ The project follows a component-based frontend architecture:
 - **Features:** global state management using Redux Toolkit slices.
 - **API:** centralized Axios configuration, authentication headers, and error handling.
 - **Validators:** Joi validation schemas.
+- **Hooks:** lists from the API, sign-in, favorites, and focus handling.
 - **Utils:** reusable recipe, formatting, and TheMealDB functions.
 - **Store:** global Redux store configuration.
 
@@ -281,7 +287,7 @@ Axios interceptors automatically attach the JWT token to authenticated requests.
 
 The main requirements of the Full Stack academic assignment have been implemented, including authentication, authorization, CRUD operations, external API integration, AI recipe generation, responsive design, and dashboard visualization.
 
-The project can continue to be expanded with automated testing, accessibility improvements, and additional social features.
+The project can continue to be expanded with additional social features.
 
 ---
 
