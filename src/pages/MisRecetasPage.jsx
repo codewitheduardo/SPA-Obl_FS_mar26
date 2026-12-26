@@ -1,113 +1,82 @@
-import { Plus } from "lucide-react";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import FormularioReceta from "../components/recetas/FormularioReceta.jsx";
-import TarjetaReceta from "../components/recetas/TarjetaReceta.jsx";
-import Boton from "../components/Boton.jsx";
-import EncabezadoPagina from "../components/EncabezadoPagina.jsx";
-import EstadoVacio from "../components/EstadoVacio.jsx";
-import Modal from "../components/Modal.jsx";
 import api from "../api/api.js";
-import { agregarReceta, actualizarReceta, quitarReceta } from "../features/recetasSlice.js";
-import ConfirmacionEliminarReceta from "../components/recetas/ConfirmacionEliminarReceta.jsx";
-import { completarAutorReceta, crearFormDataReceta, prepararRecetaGuardada } from "../utils/recetas.js";
+import Boton from "../components/Boton.jsx";
+import CampoTexto from "../components/CampoTexto.jsx";
+import Confirmar from "../components/Confirmar.jsx";
+import EstadoVacio from "../components/EstadoVacio.jsx";
+import MensajeError from "../components/MensajeError.jsx";
+import Pagina from "../components/Pagina.jsx";
+import Selector from "../components/Selector.jsx";
+import PlanActual from "../components/cuenta/PlanActual.jsx";
+import SoloChef from "../components/cuenta/SoloChef.jsx";
+import FilaMiReceta from "../components/mis-recetas/FilaMiReceta.jsx";
+import { quitarReceta } from "../features/recetasSlice.js";
+import { useMisRecetas } from "../hooks/listas.js";
+import { llegoAlLimite, RECETAS_PLUS } from "../utils/plan.js";
+import { esRecetaBorrador, filtrarRecetas, obtenerIdReceta } from "../utils/recetas.js";
 
-export default function MisRecetas() {
+const CON_FILTROS = 6; // con pocas recetas, buscar estorba
+
+function Lista() {
   const dispatch = useDispatch();
-  const misRecetas = useSelector((state) => state.recetas.misRecetas);
-  const categorias = useSelector((state) => state.categorias.items);
   const usuario = useSelector((state) => state.auth.usuario);
-  const [modal, setModal] = useState(null);
-  const [recetaAEliminar, setRecetaAEliminar] = useState(null);
-  const [eliminando, setEliminando] = useState(false);
-  const esChef = usuario?.rol === "chef";
+  const { items: recetas, cargando, error, listo, recargar } = useMisRecetas();
+  const [filtros, setFiltros] = useState({ buscar: "", estado: "" });
+  const [aBorrar, setABorrar] = useState(null);
+  const lleno = listo && llegoAlLimite(usuario, recetas);
+  const visibles = filtrarRecetas(recetas, filtros).filter((receta) => !filtros.estado || esRecetaBorrador(receta) === (filtros.estado === "borrador"));
 
-  const guardar = async (datos) => {
-    if (!esChef && !modal?.receta) {
-      toast.info("Tu rol lector no permite crear recetas");
-      return;
-    }
-
-    try {
-      if (modal?.receta) {
-        const id = modal.receta._id || modal.receta.id;
-        const respuesta = await api.put(`/recetas/${id}`, crearFormDataReceta(datos));
-        dispatch(actualizarReceta(prepararRecetaGuardada(respuesta, datos, modal.receta)));
-        toast.success("Receta actualizada");
-      } else {
-        const respuesta = await api.post("/recetas", crearFormDataReceta(datos));
-        dispatch(agregarReceta(prepararRecetaGuardada(respuesta, datos)));
-        toast.success("Receta creada");
-      }
-      setModal(null);
-    } catch (error) {
-      toast.error(error.message || "No se pudo guardar la receta");
-    }
-  };
-
-  const confirmarEliminacion = async () => {
-    if (!recetaAEliminar) return;
-
-    try {
-      setEliminando(true);
-      const id = recetaAEliminar._id || recetaAEliminar.id;
-      await api.delete(`/recetas/${id}`);
-      dispatch(quitarReceta(id));
-      toast.success("Receta eliminada");
-      setRecetaAEliminar(null);
-    } catch (error) {
-      toast.error(error.message || "No se pudo eliminar la receta");
-    } finally {
-      setEliminando(false);
-    }
+  const borrar = async () => {
+    const id = obtenerIdReceta(aBorrar);
+    await api.delete(`/recetas/${id}`);
+    dispatch(quitarReceta(id));
+    setABorrar(null);
+    toast.success("Receta borrada");
   };
 
   return (
-    <div>
-      <EncabezadoPagina
-        titulo="Mis recetas"
-        descripcion={esChef ? "Listado de documentos del usuario con alta, edicion y eliminacion." : "Tu rol lector permite consultar recetas, pero no crear documentos propios."}
-        accion={esChef && (
-          <Boton onClick={() => setModal({ tipo: "crear" })}>
-            <Plus size={16} /> Nueva receta
-          </Boton>
-        )}
-      />
-
-      {!esChef && (
-        <p className="mb-5 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-700">
-          Estas usando un perfil lector. Para crear recetas necesitarias ingresar con un usuario chef.
-        </p>
+    <Pagina titulo="Mis recetas" accion={listo && !lleno && recetas.length > 0 && <Boton to="/mis-recetas/nueva">Escribir una receta</Boton>}>
+      {cargando && <p role="status" className="mt-8 text-guia text-gris">Buscando tus recetas...</p>}
+      {error && <div className="mt-8"><MensajeError mensaje={error} alReintentar={recargar} /></div>}
+      {listo && recetas.length === 0 && (
+        <EstadoVacio titulo="Todavía no escribiste ninguna" texto="Empezá por esa que hacés de memoria. Podés guardarla como borrador y terminarla después.">
+          <Boton to="/mis-recetas/nueva">Escribir una receta</Boton>
+        </EstadoVacio>
       )}
-
-      {misRecetas.length === 0 && (
-        <EstadoVacio
-          titulo="Todavia no tenes recetas"
-          texto={esChef ? "Crea tu primer documento principal desde el boton Nueva receta." : "Cuando tengas recetas asociadas a tu usuario, van a aparecer en esta seccion."}
-        />
+      {lleno && (
+        <section aria-labelledby="limite" className="mt-7 max-w-4xl rounded-foto bg-azulejo p-5 sm:p-6">
+          <h2 id="limite" className="mb-1 text-pieza">Llegaste al límite de tu plan</h2>
+          <PlanActual plan={usuario.plan} usadas={recetas.length} limite={RECETAS_PLUS} />
+        </section>
       )}
-
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {misRecetas.map((receta) => (
-          <TarjetaReceta
-            key={receta._id || receta.id}
-            receta={{ ...receta, usuario: completarAutorReceta(receta, usuario) }}
-            categoria={categorias.find((c) => c.id === receta.categoriaId || c._id === receta.categoriaId || c._id === receta.categoriaId?._id)}
-            usuarioActual={usuario}
-            editable
-            onEditar={(item) => setModal({ tipo: "editar", receta: item })}
-            onEliminar={(item) => setRecetaAEliminar(item)}
-          />
-        ))}
-      </div>
-
-      <Modal abierto={Boolean(modal)} titulo={modal?.receta ? "Editar receta" : "Nueva receta"} alCerrar={() => setModal(null)}>
-        <FormularioReceta categorias={categorias} recetaInicial={modal?.receta} onSubmit={guardar} />
-      </Modal>
-      <Modal abierto={Boolean(recetaAEliminar)} titulo="Eliminar receta" alCerrar={() => setRecetaAEliminar(null)} tamano="compacto">
-        <ConfirmacionEliminarReceta receta={recetaAEliminar} onCancelar={() => setRecetaAEliminar(null)} onConfirmar={confirmarEliminacion} cargando={eliminando} />
-      </Modal>
-    </div>
+      {recetas.length >= CON_FILTROS && (
+        <search className="mt-7 flex max-w-4xl flex-wrap gap-3">
+          <CampoTexto type="search" label="Buscar" className="flex-[1_1_17rem]" value={filtros.buscar} onChange={(e) => setFiltros({ ...filtros, buscar: e.target.value })} />
+          <Selector label="Estado" className="flex-[0_1_14rem]" value={filtros.estado} onChange={(e) => setFiltros({ ...filtros, estado: e.target.value })}>
+            <option value="">Todas</option>
+            <option value="publicada">Publicadas</option>
+            <option value="borrador">Borradores</option>
+          </Selector>
+        </search>
+      )}
+      <ul className="mt-4 max-w-4xl divide-y-2 divide-azulejo">
+        {visibles.map((receta) => <FilaMiReceta key={obtenerIdReceta(receta)} receta={receta} alBorrar={() => setABorrar(receta)} />)}
+      </ul>
+      {recetas.length > 0 && visibles.length === 0 && (
+        <EstadoVacio titulo="No hay recetas con esos filtros">
+          <Boton type="button" variante="outline" onClick={() => setFiltros({ buscar: "", estado: "" })}>Quitar los filtros</Boton>
+        </EstadoVacio>
+      )}
+      {aBorrar && (
+        <Confirmar titulo={`¿Borrar «${aBorrar.titulo}»?`} texto="Se borra con su foto y no se puede recuperar." accion="Borrar la receta" enCurso="Borrando..." alConfirmar={borrar} alCerrar={() => setABorrar(null)} />
+      )}
+    </Pagina>
   );
+}
+
+export default function MisRecetas() {
+  const esChef = useSelector((state) => state.auth.usuario?.rol === "chef");
+  return esChef ? <Lista /> : <Pagina titulo="Mis recetas"><SoloChef /></Pagina>;
 }
