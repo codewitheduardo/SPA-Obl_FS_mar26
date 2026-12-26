@@ -31,13 +31,6 @@ export default {
       },
       borderRadius: { control: "0.75rem", foto: "1rem" },
       spacing: { orilla: "max(4vw, 1rem)" },
-      // Sombras de las pantallas que todavía no se rediseñaron.
-      boxShadow: {
-        card: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        "card-hover": "0 4px 12px 0 rgb(0 0 0 / 0.08)",
-        "card-lg": "0 8px 24px 0 rgb(0 0 0 / 0.08)",
-        modal: "0 20px 60px -8px rgb(0 0 0 / 0.22), 0 6px 20px -4px rgb(0 0 0 / 0.08)",
-      },
     },
   },
   plugins: [],

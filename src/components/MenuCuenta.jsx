@@ -35,7 +35,7 @@ export default function MenuCuenta() {
 
   const enlaces = [
     ["/dashboard", "Mi cocina"],
-    ...(usuario?.rol === "chef" ? [["/mis-recetas", "Mis recetas"]] : []),
+    ...(usuario?.rol === "chef" ? [["/mis-recetas", "Mis recetas"], ["/categorias", "Categorías"]] : []),
     ["/favoritos", "Favoritos"],
     ["/recetas-externas", "Recetas del mundo"],
     ["/ia", "Pedir una idea a la IA"],
