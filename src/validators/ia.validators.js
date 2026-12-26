@@ -1,28 +1,22 @@
 import Joi from "joi";
 
+// Los máximos son los que entran en el pedido a la API: nada se recorta sin avisar.
 export const iaSchema = Joi.object({
-  ingredientes: Joi.string().trim().min(3).max(1000).required().messages({
-    "string.empty": "Ingresá al menos un ingrediente",
-    "string.min": "Ingresá al menos 3 caracteres",
-    "string.max": "No puede superar los 1000 caracteres",
-    "any.required": "Ingresá al menos un ingrediente",
+  ingredientes: Joi.string().trim().min(3).max(400).required().messages({
+    "string.empty": "Escribí al menos un ingrediente",
+    "any.required": "Escribí al menos un ingrediente",
+    "string.min": "Escribí al menos un ingrediente",
+    "string.max": "Entran hasta 400 letras. Dejá los ingredientes principales",
   }),
-  tipoComida: Joi.string().allow("").optional(),
+  tipoComida: Joi.string().allow(""),
   tiempoMaximo: Joi.number().integer().min(5).max(180).required().messages({
-    "number.base": "Ingresá un número de minutos",
-    "number.min": "El mínimo es 5 minutos",
-    "number.max": "El máximo es 180 minutos",
-    "any.required": "Ingresá el tiempo máximo",
+    "number.base": "Escribí cuántos minutos tenés",
+    "any.required": "Escribí cuántos minutos tenés",
+    "number.integer": "Escribí un número sin decimales",
+    "number.min": "Tiene que ser entre 5 y 180 minutos",
+    "number.max": "Tiene que ser entre 5 y 180 minutos",
   }),
-  porciones: Joi.number().integer().min(1).max(8).required().messages({
-    "number.base": "Seleccioná la cantidad de porciones",
-    "any.required": "Seleccioná la cantidad de porciones",
-  }),
-  dificultad: Joi.string().valid("facil", "media", "dificil").required().messages({
-    "any.only": "Seleccioná una dificultad válida",
-    "any.required": "Seleccioná la dificultad",
-  }),
-  preferencias: Joi.string().allow("").max(300).optional().messages({
-    "string.max": "No puede superar los 300 caracteres",
-  }),
+  porciones: Joi.number().integer().min(1).max(8).required().messages({ "number.base": "Elegí las porciones" }),
+  dificultad: Joi.string().valid("facil", "media", "dificil").required().messages({ "any.only": "Elegí la dificultad" }),
+  preferencias: Joi.string().trim().allow("").max(100).messages({ "string.max": "Entran hasta 100 letras" }),
 });

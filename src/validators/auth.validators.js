@@ -1,48 +1,29 @@
 import Joi from "joi";
 
+const email = Joi.string().trim().email({ tlds: false }).required().messages({
+  "string.empty": "Escribí tu correo",
+  "any.required": "Escribí tu correo",
+  "string.email": "Revisá el correo: tiene que ser como ana@ejemplo.com",
+});
+
 export const loginSchema = Joi.object({
-  email: Joi.string().trim().email({ tlds: false }).required().messages({
-    "string.base": "El email debe ser un texto",
-    "string.empty": "El email es obligatorio",
-    "string.email": "El email no tiene un formato valido",
-    "any.required": "El email es obligatorio",
-  }),
-  password: Joi.string().required().messages({
-    "string.base": "La password debe ser un texto",
-    "string.empty": "La password es obligatoria",
-    "any.required": "La password es obligatoria",
-  }),
-}).required();
+  email,
+  password: Joi.string().required().messages({ "string.empty": "Escribí tu contraseña", "any.required": "Escribí tu contraseña" }),
+});
 
 export const registroSchema = Joi.object({
   nombre: Joi.string().trim().min(2).max(50).required().messages({
-    "string.base": "El nombre debe ser un texto",
-    "string.empty": "El nombre es obligatorio",
-    "string.min": "El nombre debe tener al menos 2 caracteres",
-    "string.max": "El nombre no puede superar los 50 caracteres",
-    "any.required": "El nombre es obligatorio",
+    "string.empty": "Escribí tu nombre",
+    "any.required": "Escribí tu nombre",
+    "string.min": "El nombre necesita al menos 2 letras",
+    "string.max": "El nombre puede tener hasta 50 letras",
   }),
-  email: Joi.string().trim().email({ tlds: false }).required().messages({
-    "string.base": "El email debe ser un texto",
-    "string.empty": "El email es obligatorio",
-    "string.email": "El email no tiene un formato valido",
-    "any.required": "El email es obligatorio",
-  }),
+  email,
   password: Joi.string().min(6).max(30).required().messages({
-    "string.base": "La password debe ser un texto",
-    "string.empty": "La password es obligatoria",
-    "string.min": "La password debe tener al menos 6 caracteres",
-    "string.max": "La password no puede superar los 30 caracteres",
-    "any.required": "La password es obligatoria",
+    "string.empty": "Elegí una contraseña",
+    "any.required": "Elegí una contraseña",
+    "string.min": "La contraseña necesita al menos 6 caracteres",
+    "string.max": "La contraseña puede tener hasta 30 caracteres",
   }),
-  repetirPassword: Joi.any().valid(Joi.ref("password")).required().messages({
-    "any.only": "Las passwords no coinciden",
-    "any.required": "Repeti la password",
-  }),
-  rol: Joi.string().valid("chef", "lector").required().messages({
-    "string.base": "El rol debe ser un texto",
-    "any.only": "El rol debe ser chef o lector",
-    "any.required": "El rol es obligatorio",
-  }),
-}).required();
-
+  rol: Joi.string().valid("chef", "lector").required().messages({ "any.only": "Elegí para qué vas a usar Cook Book" }),
+});
