@@ -1,6 +1,10 @@
 {
     "routes": [
         {
+            "src": "/sitemap\\.xml",
+            "dest": "https://obl-full-stack-back-end.vercel.app/v1/sitemap.xml"
+        },
+        {
             "handle": "filesystem"
         },
         {

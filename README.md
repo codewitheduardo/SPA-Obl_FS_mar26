@@ -233,6 +233,7 @@ SPA-Obl_FS_mar26/
 ├── public/
 │   ├── apple-touch-icon.png
 │   ├── favicon.svg
+│   ├── robots.txt
 │   └── ingredientes.svg
 ├── src/
 │   ├── api/
